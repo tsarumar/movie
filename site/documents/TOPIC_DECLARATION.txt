@@ -3,8 +3,7 @@ Exploration of internet resources - CEZ course 313
 Prepared 7 December 2026
 
 Project group
-Omar Zid - individual project. This is the prepared membership assumption;
-confirm it before submission if the teacher requires a multi-person group.
+Omar Zid - individual project.
 
 Topic
 Movie Picker: a simple Netflix-style application for browsing films, collecting

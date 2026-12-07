@@ -1,12 +1,15 @@
 {
-  "generated_utc": "2026-12-07T18:29:16.981252+00:00",
+  "generated_utc": "2026-12-07T23:05:13.566629+00:00",
   "status": "pending_real_eligible_ratings",
   "catalog_size": 15,
   "catalog_sha256": "3dc01412de91fb66d3625ec2f4020e39482bdef7105daaa03d1d5625dafa2385",
   "friends_export_provided": false,
   "friends_export_sha256": null,
   "support": {
+    "imported_profile_count": 0,
     "profile_count": 0,
+    "sample_profile_count": 0,
+    "sample_profiles_excluded": true,
     "nonempty_profiles": 0,
     "observed_rating_count": 0,
     "ratings_without_timezone_aware_timestamp": 0,
@@ -45,6 +48,7 @@
     "k": 3,
     "relevant_rating_minimum": 4,
     "minimum_earlier_ratings": 3,
+    "sample_profiles": "kind=sample is excluded before reading profile data; kind=entered or missing legacy kind is eligible input; unknown kind is rejected.",
     "split": "One latest eligible liked item per participant; strictly earlier timestamps only.",
     "profile": "All participant ratings strictly before heldout timestamp; missing timestamp excludes profile.",
     "candidates": "All catalog movies not rated in that training profile, including heldout movie.",
@@ -56,6 +60,7 @@
   },
   "limitations": [
     "No participant observations generated or inferred from film certificates, previous illustrative profiles or MovieLens.",
+    "Sample profiles never count as human observations or baseline training; entered provenance is a supplied label, not independent verification.",
     "Pending status and null metrics mean that no accuracy estimate is available.",
     "Small convenience catalog and small participant group do not establish population accuracy.",
     "Entry timestamps record when ratings were saved, not necessarily movie viewing dates.",

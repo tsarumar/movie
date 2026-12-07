@@ -10,7 +10,7 @@ The saved Netflix metadata snapshot has 7,787 listings, including 5,377 movies. 
 
 Clustering compares deterministic K-means and average linkage for k=2–5 using normalized binary genre vectors and Euclidean silhouette. The selected result is average linkage, k=5, silhouette 0.474331. Recommendations rank unseen films using `sum((rating-3)*similarity)/sum(abs(rating-3))`. These are preference scores, not predicted stars. Human accuracy has not been established.
 
-Genuine friends' ratings are still to be collected. The distributed `data/friends_ratings.csv` has headers only. Test fixtures never count as participant data. Ask friends to rate 10–15 films they know and export their responses. Keep personal response files outside public Git history, for example in ignored `data/private/` or `analysis/local_data/`.
+Genuine friends' ratings are still to be collected. The distributed `data/friends_ratings.csv` has headers only. Collect ratings has an optional **Try sample data** button with 15 example profiles and 150 generated ratings. These are marked as samples throughout the app, excluded from the friends CSV and human evaluation, and can be removed with one button. They never count as participant data. Ask friends to rate 10–15 films they know and export their responses. Keep personal response files outside public Git history, for example in ignored `data/private/` or `analysis/local_data/`.
 
 Start with `site/documents/START_HERE.txt`. The PDF report, topic declaration and dataset instructions are beside it. The course has three separate submissions: topic declaration, collected dataset, and final code with PDF. This repository does not establish that anything was submitted to Moodle.
 

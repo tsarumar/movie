@@ -13,7 +13,15 @@ After collecting and exporting genuine participant profiles in the application:
   python analysis/evaluate.py --friends "path/to/movie-picker-ratings.json"
 
 The supported format is the application's movie-picker-ratings-v1 JSON export,
-version 1, with catalogIds and profiles containing id, ratings and times. Do not
+version 1, with catalogIds and profiles containing id, ratings and times. Profiles
+may also have kind="entered" or kind="sample". All sample profiles are excluded
+before their ids, ratings or dates are interpreted. They never enter human support
+counts, holdout metrics or popularity training. The result records the imported
+profile total, excluded sample_profile_count and remaining profile_count. An export
+with only samples therefore has zero observed ratings and null accuracy metrics.
+Unknown kind values are rejected. A missing kind is accepted as a legacy entered
+profile; the entered label is supplied provenance, not independent verification.
+Do not
 publish names or raw participant exports without the participants' agreement.
 Store any private analysis inputs inside analysis/local_data (ignored by Git).
 
@@ -44,4 +52,7 @@ Verification (artificial fixtures isolated from participant data/results):
 
 Tests cover empty data, future-rating leakage into the popularity baseline,
 equal timestamps, incomplete dates, deletion markers, invalid ratings, timezone
-equivalence, neutral-only profiles and exclusion of already-rated movies.
+equivalence, neutral-only profiles and exclusion of already-rated movies. Additional
+tests prove that 150 sample ratings yield zero human observations and null metrics,
+that samples are skipped before profile data, that unknown kinds are rejected,
+and that entered/legacy observations remain usable without sample baseline leakage.

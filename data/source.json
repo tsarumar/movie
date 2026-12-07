@@ -78,6 +78,8 @@
     "image": "Local original SVG artwork path assigned by this project; no source poster is asserted"
   },
   "friend_ratings_included": false,
-  "friend_ratings_statement": "No synthetic, illustrative or previous-course generated preference ratings are included. Genuine participant ratings must be collected separately. Metadata certificates are not preference scores.",
-  "catalog_size_limitation": "When all 15 catalog items have been rated by a participant, there are no unseen items left to recommend. The interface must handle that state explicitly or use an expanded recommendation catalog."
+  "friend_ratings_statement": "No genuine friend responses are included. The separate examples/sample_ratings.json has 150 generated demonstration ratings across 15 sample profiles. Samples are explicitly marked, excluded from the friends CSV and excluded from human evaluation. Genuine participant answers must be collected separately.",
+  "catalog_size_limitation": "When all 15 catalog items have been rated by a participant, there are no unseen items left to recommend. The interface must handle that state explicitly or use an expanded recommendation catalog.",
+  "sample_profiles": 15,
+  "sample_ratings": 150
 }

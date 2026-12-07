@@ -43,6 +43,10 @@ Genuine collected responses at preparation: 0 profiles, 0 ratings.
 data/friends_ratings.csv contains only a header and is a TEMPLATE.
 No prior illustrative ratings, guessed answers or public MovieLens data replace
 friends. Software-test fixtures are separate and are not participant evidence.
+The optional site/examples/sample_ratings.json has 15 generic Example profiles
+and 150 algorithmically created demonstration ratings, each marked kind=sample.
+It includes no participant names. Its fixed timestamps are fictional. It is
+excluded from genuine participant evaluation and must retain its sample label.
 
 Ask each friend to use a code such as F01 and personally rate 10 seen films from
 the 15-item list. Values: 1 disliked a lot; 2 disliked; 3 neutral; 4 liked; 5 loved.

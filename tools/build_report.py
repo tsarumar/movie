@@ -99,7 +99,7 @@ def build_pdf(clustering, evaluation, provenance, catalog):
     p("MOVIE PICKER", title)
     p("Exploration of internet resources - course 313<br/>Project documentation<br/><b>Omar Zid</b><br/>" + DATE, subtitle)
     h("1. Aim and course requirements")
-    p("The project is a small Netflix-style internet application: a person browses real film descriptions, rates familiar films, explores groups of similar films and obtains suggestions for unrated films. It is an individual project prepared for Omar Zid; individual membership is an assumption to confirm if the teacher expects a larger group.")
+    p("The project is a small Netflix-style internet application: a person browses real film descriptions, rates familiar films, explores groups of similar films and obtains suggestions for unrated films. This is Omar Zid's individual project.")
     table(["Requirement from the live course description", "How it is addressed"], [
         ["Create a very simple application similar to Booking.com, Spotify, Netflix or TripAdvisor.", "A movie-browsing and recommendation application."],
         ["Gather item data, for example images and descriptions, and ask friends to rate 10-15 items.", "15 real film records; original genre illustrations; 1-5 rating form. Genuine friend responses are still pending."],
@@ -111,7 +111,7 @@ def build_pdf(clustering, evaluation, provenance, catalog):
     h("2. Data and current status")
     p("The source is Shivam Bansal's <i>Netflix Movies and TV Shows</i> dataset on Kaggle, declared CC0: Public Domain. The preserved historical CSV has <b>7,787 listings: 5,377 movies and 2,410 shows</b>, with release years 1925-2021. The 15-film convenience selection is varied but is not a representative sample or a current availability check.")
     p("Titles, descriptions, directors, years, duration and genres are real source fields. PG, R and TV-MA are content certificates, not preference scores. The local SVGs are original genre illustrations, not official posters. The source bytes and SHA256 are preserved in data/source.json.")
-    p("<b>Collection status: 0 genuine participant profiles and 0 observed ratings in the checked-in evaluation.</b> The user chose preparation of the collection form. No artificial ratings have been substituted for friends' answers. Software preparation does not complete the collection or submission requirements.")
+    p("<b>Collection status: 0 genuine participant profiles and 0 observed ratings in the checked-in evaluation.</b> The application includes a collection form. An optional demonstration dataset contains 15 generic Example profiles and <b>150 algorithmically created sample ratings</b>, clearly labeled as examples. These are not real participant responses or evidence of human accuracy. Software preparation and sample data do not complete the friends' collection requirement.")
     story.append(PageBreak())
 
     # Page 2: precise executed clustering results, all 8 candidates.
@@ -167,7 +167,7 @@ def build_pdf(clustering, evaluation, provenance, catalog):
         ["rating / rated_at", "Genuine integer 1-5 answer / saved-entry timestamp. A blank film is not a zero rating."],
     ], [155,332])
     h("9. Checks completed and limits of testing")
-    p("On 7 December 2026, <b>12 engine tests and 7 evaluator tests passed</b>. They check calculations, deterministic grouping, missing/neutral/malformed ratings, exclusions, dislike penalties, temporal leakage and pending evaluation. Artificial fixtures are isolated software tests and are not participant evidence.")
+    p("Verification completed: <b>12 engine tests and 10 evaluator tests passed</b>. They check calculations, deterministic grouping, missing/neutral/malformed ratings, exclusions, dislike penalties, temporal leakage and pending evaluation. The evaluator explicitly excludes sample profiles, including all 150 demonstration ratings. Artificial fixtures and samples are not participant evidence.")
     p("Commands: <b>node --test tests/engine.test.cjs</b><br/><b>python -m unittest discover -s analysis -p \"test_evaluate.py\" -v</b>", small)
     p("Browser checking is recorded separately. This report does not turn the algorithm checks into a claim that every browser interaction or genuine-user outcome has already passed.")
     story.append(PageBreak())
@@ -183,7 +183,7 @@ def build_pdf(clustering, evaluation, provenance, catalog):
     p("Current evaluation_results.json is <b>pending_real_eligible_ratings</b>: 0 profiles, 0 observations and null metrics. Run <b>python analysis/evaluate.py --friends \"path/to/collection.json\"</b> after real collection, then inspect evaluation_results.json and evaluation_folds.csv and update this report. A no-argument run retains an honest pending result.")
     h("11. Limitations and remaining work")
     p("Genre-only features ignore plot detail, acting and individual context. Fifteen convenience-selected films and a few friends cannot establish population accuracy. Rating all 15 leaves no unseen recommendations; after 14 training ratings, a one-item candidate set makes retrieval easier. Clustering quality, execution time, software correctness and human recommendation quality are separate claims.")
-    p("Before completion: collect genuine friends' answers, export and inspect the dataset, evaluate if eligible, and update the collection/evaluation section. Confirm individual project membership. The live review found <b>no submissions</b> in the three project assignments; this package does not submit anything.")
+    p("Before completion: collect genuine friends' answers, export and inspect the dataset, evaluate if eligible, and update the collection/evaluation section. The live review found <b>no submissions</b> in the three project assignments; this package does not submit anything.")
     p("Submit separately: <b>topic declaration</b> (members, topic, dataset link and both plans); <b>dataset</b> (catalog plus genuine collected ratings and README); <b>final project</b> (code and PDF documentation). The dataset activity supplied no additional descriptive instructions at review.")
     h("12. Sources and assignment links")
     for label,key in (("Course description, module 15875","description"),("Topic declaration, assignment 23492","declaration"),("Dataset, assignment 23258","dataset"),("Final code and PDF, assignment 15874","final"),("Dataset, Shivam Bansal","data")):
@@ -236,6 +236,12 @@ FIVE-MINUTE SHOWCASE
    The arithmetic example gives The Matrix 0.8165 from a hypothetical Inception 5.
    It is an example, not a collected response. Open the PDF report.
 
+OPTIONAL: TRY SAMPLE DATA
+Try sample data loads 15 generic Example profiles with 150 algorithmically
+created ratings. It is only for exploring the software. The sample values and
+fixed timestamps are not real participants' answers or evidence of accuracy.
+Keep the sample label. Use a separate entered profile for genuine answers.
+
 ONE SUGGESTED DAY (ADJUST THE TIMES; THIS IS NOT A COMPLETION GUARANTEE)
 09:00-09:30 Open the files; read the task and pages 1-2 of the report.
 09:30-10:15 Try search, filters, profiles and honest personal ratings.
@@ -269,12 +275,11 @@ cleared. Do not publish participants' answers or names without their agreement.
 CURRENT STATUS AND WHAT STILL HAS TO HAPPEN
 The software and real 15-film catalog are prepared. The checked-in genuine
 collection is empty: 0 responses. The empty CSV is a template, not completed data.
-12 engine checks and 7 evaluator checks passed; that is not human accuracy.
+12 engine checks and 10 evaluator checks passed; that is not human accuracy.
 Collect responses, inspect them, evaluate when possible and update the PDF.
-Confirm Omar's individual project membership if the teacher expects groupwork.
 
 THREE SEPARATE MOODLE SUBMISSIONS STILL NEED TO BE MADE
-1. Topic declaration: use TOPIC_DECLARATION.txt after confirming membership.
+1. Topic declaration: use TOPIC_DECLARATION.txt.
    {LINKS['declaration']}
 2. Dataset: catalog.csv + actual exported friends_ratings.csv + DATASET_README.txt.
    Do not submit a header-only file as if friends had answered.
@@ -296,8 +301,7 @@ Exploration of internet resources - CEZ course 313
 Prepared {DATE}
 
 Project group
-Omar Zid - individual project. This is the prepared membership assumption;
-confirm it before submission if the teacher requires a multi-person group.
+Omar Zid - individual project.
 
 Topic
 Movie Picker: a simple Netflix-style application for browsing films, collecting
@@ -380,6 +384,10 @@ Genuine collected responses at preparation: 0 profiles, 0 ratings.
 data/friends_ratings.csv contains only a header and is a TEMPLATE.
 No prior illustrative ratings, guessed answers or public MovieLens data replace
 friends. Software-test fixtures are separate and are not participant evidence.
+The optional site/examples/sample_ratings.json has 15 generic Example profiles
+and 150 algorithmically created demonstration ratings, each marked kind=sample.
+It includes no participant names. Its fixed timestamps are fictional. It is
+excluded from genuine participant evaluation and must retain its sample label.
 
 Ask each friend to use a code such as F01 and personally rate 10 seen films from
 the 15-item list. Values: 1 disliked a lot; 2 disliked; 3 neutral; 4 liked; 5 loved.

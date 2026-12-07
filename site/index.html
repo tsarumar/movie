@@ -9,6 +9,7 @@
 <div id="storage-warning" class="notice" hidden>Saving in this browser is blocked. Download your ratings before closing the page.</div>
 <div id="recovery-warning" class="notice" hidden>A previous saved file could not be read. New ratings can still be saved. <button id="recover">Download previous file for recovery</button></div>
 <section class="profile-bar" aria-label="Current profile"><label>Profile <select id="profile"></select></label><button id="new-profile">New profile</button><button id="export-active">Save this profile</button><span id="profile-count"></span></section>
+<p id="sample-warning" class="notice" hidden>Example profile: these ratings were generated for a software demonstration. They are not responses from a real participant.</p>
 <p id="status" role="status" aria-live="polite"></p>
 <main>
 <section id="movies-view" class="view">
@@ -22,7 +23,8 @@
 <ol class="steps"><li>Choose <strong>New profile</strong> and enter a different code for each person.</li><li>On <strong>Movies</strong>, let that person choose their own ratings. Do not guess missing answers.</li><li>Press <strong>Save this profile</strong>. If they use another computer, ask them to send you this downloaded file.</li><li>Use <strong>Import ratings</strong> below to combine the files. Save the whole collection before leaving a shared computer.</li></ol>
 <p class="notice">Ratings stay in this browser. This website does not send responses to a server. A friend must send you their exported file, or enter ratings on your computer.</p>
 <div class="row"><label class="button">Import ratings <input id="import" type="file" accept=".json,application/json" hidden></label><button id="export-all">Save whole collection</button><button id="export-csv">Save dataset CSV</button></div>
-<p id="collection-summary"></p><div class="table-scroll"><table><thead><tr><th>Profile code</th><th>Films rated</th><th>Collection target</th></tr></thead><tbody id="collection-table"></tbody></table></div>
+<p id="collection-summary"></p><div class="table-scroll"><table><thead><tr><th>Profile code</th><th>Type</th><th>Films rated</th><th>Collection target</th></tr></thead><tbody id="collection-table"></tbody></table></div>
+<details><summary>Example ratings for a demonstration</summary><p>A separate set of 15 example profiles has 150 generated ratings. It lets you try the controls before collecting answers. It does not complete the friends’ ratings requirement, and the evaluator excludes these profiles.</p><div class="row"><button id="load-examples">Try sample data</button><button id="remove-examples">Remove sample profiles</button></div></details>
 <details><summary>If file downloads are blocked</summary><p>You can copy a backup as text instead. Send the whole text to Omar, who can paste it into the import box below.</p><button id="show-backup">Show this profile as text</button><label>Backup text<textarea id="backup-text" rows="5" readonly></textarea></label><p>Select the text and copy it with Ctrl+C.</p><label>Paste a ratings backup to import<textarea id="paste-import" rows="5"></textarea></label><button id="import-text">Import pasted backup</button></details>
 <details><summary>My project notes</summary><label>Write what you tested or still need to do<textarea id="notes" rows="6" placeholder="For example: F01 has rated 10 films. Check recommendations in class."></textarea></label><button id="save-notes">Save notes as text</button></details>
 <details><summary>Remove a profile from this browser</summary><p>Download a backup first. This removes only the currently selected profile.</p><button id="delete-profile" class="danger">Remove current profile</button></details>
@@ -39,5 +41,5 @@
 </main><footer>Movie Picker · Student project by Omar Zid · No accounts or installation required.<br>On a shared computer, save your files before closing the page.</footer>
 </div>
 <dialog id="profile-dialog"><form method="dialog"><h2>New rating profile</h2><label>Profile code <input id="profile-code" maxlength="24" pattern="[A-Za-z0-9 _-]{1,24}" required placeholder="F01"></label><p>Use a code, not contact details.</p><div class="row"><button value="cancel" formnovalidate>Cancel</button><button id="create-profile" value="create">Create profile</button></div></form></dialog>
-<script src="catalog.js"></script><script src="engine.js"></script><script src="app.js"></script>
+<script src="catalog.js"></script><script src="engine.js"></script><script src="examples/sample_ratings.js"></script><script src="app.js"></script>
 </body></html>

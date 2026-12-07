@@ -6,7 +6,7 @@
   const KEY = 'omar.movie-picker.v1';
   const ids = new Set(movies.map(m => m.id));
   const uid = () => window.crypto?.randomUUID?.() || `p-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  const newProfile = alias => ({id:uid(),alias,ratings:{},times:{}});
+  const newProfile = alias => ({id:uid(),alias,kind:'entered',ratings:{},times:{}});
   const blank = () => {const p=newProfile('My ratings');return {version:1,active:p.id,profiles:[p],notes:''};};
   let state=blank();
   let storageOK=true;
@@ -14,7 +14,8 @@
   try {recovery=localStorage.getItem(KEY+'.recovery')||'';const saved=localStorage.getItem(KEY);if(saved){try{state=validateState(JSON.parse(saved));}catch{recovery=saved;localStorage.setItem(KEY+'.recovery',saved);}}} catch {storageOK=false;}
   function validateProfile(p) {
     if(!p || typeof p.id!=='string' || !/^[A-Za-z0-9_-]{1,100}$/.test(p.id) || typeof p.alias!=='string' || !/^[A-Za-z0-9 _-]{1,24}$/.test(p.alias) || !p.ratings || typeof p.ratings!=='object' || Array.isArray(p.ratings)) throw Error('Invalid profile');
-    const result={id:p.id,alias:p.alias,ratings:{},times:{}};
+    if(p.kind!==undefined&&!['entered','sample'].includes(p.kind))throw Error('Unknown profile type');
+    const result={id:p.id,alias:p.alias,kind:p.kind||'entered',ratings:{},times:{}};
     for(const [id,rating] of Object.entries(p.ratings)) {
       if(!ids.has(id) || !Number.isInteger(rating) || rating<1 || rating>5) throw Error('Unknown movie or invalid rating');
       result.ratings[id]=rating;
@@ -37,10 +38,11 @@
   function option(value,text){const el=node('option',text);el.value=value;return el;}
   const clustering=engine.cluster(movies);
   function profileUI(){
-    $('profile').replaceChildren(...state.profiles.map(p=>option(p.id,p.alias)));
+    $('profile').replaceChildren(...state.profiles.map(p=>option(p.id,p.alias+(p.kind==='sample'?' (sample)':''))));
     $('profile').value=state.active;
     $('profile-count').textContent=`${Object.keys(active().ratings).length} of 15 rated`;
     $('notes').value=state.notes;
+    $('sample-warning').hidden=active().kind!=='sample';
   }
   function rate(id,value){
     const p=active();if(value){p.ratings[id]=Number(value);}else{delete p.ratings[id];}p.times[id]=new Date().toISOString();
@@ -75,9 +77,9 @@
   }
   function renderCollection(){
     const counts=state.profiles.map(p=>({p,n:Object.keys(p.ratings).length}));
-    const ready=counts.filter(x=>x.n>=10).length,total=counts.reduce((sum,x)=>sum+x.n,0);
-    $('collection-summary').textContent=`${total} entered ratings · ${ready} profile(s) with 10–15 ratings. Profile counts do not verify who entered the ratings.`;
-    $('collection-table').replaceChildren(...counts.map(({p,n})=>{const tr=node('tr');tr.append(node('td',p.alias),node('td',String(n)),node('td',n>=10?'10–15 target reached':`${10-n} more to reach 10`));return tr;}));
+    const regular=counts.filter(x=>x.p.kind!=='sample'),ready=regular.filter(x=>x.n>=10).length,total=regular.reduce((sum,x)=>sum+x.n,0),samples=counts.filter(x=>x.p.kind==='sample').reduce((sum,x)=>sum+x.n,0);
+    $('collection-summary').textContent=`${total} entered ratings · ${samples} sample ratings · ${ready} regular profile(s) with 10–15 ratings. Samples do not count toward collection. Profile counts do not verify who entered the ratings.`;
+    $('collection-table').replaceChildren(...counts.map(({p,n})=>{const tr=node('tr');tr.append(node('td',p.alias),node('td',p.kind==='sample'?'Sample':'Entered'),node('td',String(n)),node('td',p.kind==='sample'?'Example only':n>=10?'10–15 target reached':`${10-n} more to reach 10`));return tr;}));
     $('readiness').textContent=ready?`Software and collection tools are available. ${ready} profile(s) have at least 10 ratings. Check that they are genuine friend responses, then attach the exported dataset and update the report’s collection section before submission.`:'Software is ready to demonstrate. The friends’ ratings requirement is still pending. Collect genuine responses before treating the whole assignment as complete.';
   }
   function show(view){
@@ -90,7 +92,7 @@
   function backup(profiles){return JSON.stringify({schema:'movie-picker-ratings-v1',version:1,exportedAt:new Date().toISOString(),catalogIds:[...ids],profiles,notes:state.notes},null,2);}
   function exportFile(profiles){download(`Movie_Picker_${profiles.length===1?profiles[0].alias.replace(/ /g,'_'):'Collection'}.json`,backup(profiles),'application/json');}
   $('export-active').addEventListener('click',()=>exportFile([active()]));$('export-all').addEventListener('click',()=>exportFile(state.profiles));
-  $('export-csv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=[['profile_id','profile_code','movie_id','title','rating','rated_at']];for(const p of state.profiles)for(const [id,rating]of Object.entries(p.ratings))rows.push([p.id,p.alias,id,movies.find(m=>m.id===id).title,rating,p.times[id]||'']);download('friends_ratings.csv',rows.map(r=>r.map(q).join(',')).join('\r\n')+'\r\n','text/csv;charset=utf-8');});
+  $('export-csv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=[['profile_id','profile_code','movie_id','title','rating','rated_at']];for(const p of state.profiles.filter(p=>p.kind!=='sample'))for(const [id,rating]of Object.entries(p.ratings))rows.push([p.id,p.alias,id,movies.find(m=>m.id===id).title,rating,p.times[id]||'']);download('friends_ratings.csv',rows.map(r=>r.map(q).join(',')).join('\r\n')+'\r\n','text/csv;charset=utf-8');});
   function importCollection(incoming){
       if(incoming.schema!=='movie-picker-ratings-v1'||incoming.version!==1||!Array.isArray(incoming.catalogIds)||[...ids].some(id=>!incoming.catalogIds.includes(id))||incoming.catalogIds.length!==ids.size)throw Error('This is not a ratings file for this catalogue.');
       if(!Array.isArray(incoming.profiles)||!incoming.profiles.length||incoming.profiles.length>200)throw Error('Invalid profile list.');
@@ -98,7 +100,7 @@
       if(new Set(profiles.map(p=>p.id)).size!==profiles.length)throw Error('Duplicate profile identifiers.');
       const combined=structuredClone(state.profiles);
       let updated=0;
-      for(const p of profiles){const existing=combined.find(x=>x.id===p.id);if(!existing){combined.push(p);updated++;continue;}for(const id of new Set([...Object.keys(p.ratings),...Object.keys(p.times)])){const old=Date.parse(existing.times[id]||'')||0,latest=Date.parse(p.times[id]||'')||0;if(latest>old||(!old&&!latest&&!(id in existing.ratings)&&id in p.ratings)){if(id in p.ratings)existing.ratings[id]=p.ratings[id];else delete existing.ratings[id];existing.times[id]=p.times[id];updated++;}}}
+      for(const p of profiles){const existing=combined.find(x=>x.id===p.id);if(!existing){combined.push(p);updated++;continue;}if(existing.kind!==p.kind)throw Error('A profile cannot change between sample and entered data.');for(const id of new Set([...Object.keys(p.ratings),...Object.keys(p.times)])){const old=Date.parse(existing.times[id]||'')||0,latest=Date.parse(p.times[id]||'')||0;if(latest>old||(!old&&!latest&&!(id in existing.ratings)&&id in p.ratings)){if(id in p.ratings)existing.ratings[id]=p.ratings[id];else delete existing.ratings[id];existing.times[id]=p.times[id];updated++;}}}
       if(combined.length>200)throw Error('The collection limit is 200 profiles.');
       if(typeof incoming.notes==='string'&&incoming.notes.trim()&&!state.notes.includes(incoming.notes.trim()))state.notes=(state.notes+(state.notes?'\n\nImported notes:\n':'')+incoming.notes.trim()).slice(0,20000);
       state.profiles=combined;
@@ -112,6 +114,8 @@
   });
   $('show-backup').addEventListener('click',()=>{$('backup-text').value=backup([active()]);tell('Backup text is ready. Select and copy the whole text.');});
   $('import-text').addEventListener('click',()=>{try{const text=$('paste-import').value;if(text.length>2e6)throw Error('The text is larger than 2 MB.');importCollection(JSON.parse(text));$('paste-import').value='';}catch(error){tell(`Import failed: ${error.message} Your existing ratings were kept.`);}});
+  $('load-examples').addEventListener('click',()=>{try{if(!window.SAMPLE_RATINGS)throw Error('The example file is missing. Copy the complete folder again.');importCollection(structuredClone(window.SAMPLE_RATINGS));tell('Loaded sample profiles for demonstration. They do not count as real participant responses.');}catch(error){tell(error.message);}});
+  $('remove-examples').addEventListener('click',()=>{state.profiles=state.profiles.filter(p=>p.kind!=='sample');if(!state.profiles.length)state.profiles.push(newProfile('My ratings'));if(!state.profiles.some(p=>p.id===state.active))state.active=state.profiles[0].id;save();profileUI();renderMovies();renderRecommendations();renderCollection();tell('Sample profiles removed. Regular profiles were kept.');});
   $('profile').addEventListener('change',()=>{state.active=$('profile').value;save();profileUI();renderMovies();renderRecommendations();tell(`Using ${active().alias}.`);});
   $('new-profile').addEventListener('click',()=>{$('profile-dialog').returnValue='cancel';$('profile-code').value='';$('profile-dialog').showModal();});
   $('profile-dialog').addEventListener('cancel',()=>{$('profile-dialog').returnValue='cancel';});

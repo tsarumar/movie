@@ -28,6 +28,12 @@ FIVE-MINUTE SHOWCASE
    The arithmetic example gives The Matrix 0.8165 from a hypothetical Inception 5.
    It is an example, not a collected response. Open the PDF report.
 
+OPTIONAL: TRY SAMPLE DATA
+Try sample data loads 15 generic Example profiles with 150 algorithmically
+created ratings. It is only for exploring the software. The sample values and
+fixed timestamps are not real participants' answers or evidence of accuracy.
+Keep the sample label. Use a separate entered profile for genuine answers.
+
 ONE SUGGESTED DAY (ADJUST THE TIMES; THIS IS NOT A COMPLETION GUARANTEE)
 09:00-09:30 Open the files; read the task and pages 1-2 of the report.
 09:30-10:15 Try search, filters, profiles and honest personal ratings.
@@ -61,12 +67,11 @@ cleared. Do not publish participants' answers or names without their agreement.
 CURRENT STATUS AND WHAT STILL HAS TO HAPPEN
 The software and real 15-film catalog are prepared. The checked-in genuine
 collection is empty: 0 responses. The empty CSV is a template, not completed data.
-12 engine checks and 7 evaluator checks passed; that is not human accuracy.
+12 engine checks and 10 evaluator checks passed; that is not human accuracy.
 Collect responses, inspect them, evaluate when possible and update the PDF.
-Confirm Omar's individual project membership if the teacher expects groupwork.
 
 THREE SEPARATE MOODLE SUBMISSIONS STILL NEED TO BE MADE
-1. Topic declaration: use TOPIC_DECLARATION.txt after confirming membership.
+1. Topic declaration: use TOPIC_DECLARATION.txt.
    https://cez.wi.pb.edu.pl/mod/assign/view.php?id=23492
 2. Dataset: catalog.csv + actual exported friends_ratings.csv + DATASET_README.txt.
    Do not submit a header-only file as if friends had answered.

@@ -6,6 +6,7 @@ No arguments produces a truthful pending result. To evaluate an actual export:
 Latest eligible liked item (>=4) held out per participant; at least three strictly
 earlier catalog ratings required. Every method ranks unseen catalog items.
 Popularity uses only observations strictly before each fold's holdout timestamp.
+Profiles marked kind='sample' are excluded before their data is interpreted.
 """
 from __future__ import annotations
 
@@ -58,9 +59,19 @@ def read_profiles(path, movies):
     if not isinstance(payload.get("catalogIds"), list) or set(map(str, payload["catalogIds"])) != ids:
         raise ValueError("Export catalogIds must match this catalog exactly")
     profiles, seen = [], set()
-    missing_times = deleted_entries = 0
+    missing_times = deleted_entries = sample_profiles = 0
     for profile in payload["profiles"]:
-        if not isinstance(profile, dict) or not isinstance(profile.get("id"), str):
+        if not isinstance(profile, dict):
+            raise ValueError("Each profile must be an object")
+        kind = profile.get("kind", "entered")
+        if kind not in ("entered", "sample"):
+            raise ValueError("Profile kind must be entered or sample")
+        # Sample records never enter human support, chronological folds or the
+        # popularity baseline. Inspect provenance before ids, ratings or dates.
+        if kind == "sample":
+            sample_profiles += 1
+            continue
+        if not isinstance(profile.get("id"), str):
             raise ValueError("Each profile needs a string id")
         if profile["id"] in seen:
             raise ValueError("Duplicate profile ids; merge exports before evaluation")
@@ -78,7 +89,10 @@ def read_profiles(path, movies):
         # A timestamp with no rating is a deletion tombstone, not an observation.
         deleted_entries += sum(item in ids and item not in ratings for item in times)
         profiles.append({"id": profile["id"], "events": events})
-    return profiles, {"profile_count": len(profiles),
+    return profiles, {"imported_profile_count": len(payload["profiles"]),
+                      "profile_count": len(profiles),
+                      "sample_profile_count": sample_profiles,
+                      "sample_profiles_excluded": True,
                       "nonempty_profiles": sum(bool(p["events"]) for p in profiles),
                       "observed_rating_count": sum(len(p["events"]) for p in profiles),
                       "ratings_without_timezone_aware_timestamp": missing_times,
@@ -176,7 +190,9 @@ def run(catalog_path, friends_path, output):
     if friends_path:
         profiles, support = read_profiles(friends_path, movies)
     else:
-        profiles, support = [], {"profile_count": 0, "nonempty_profiles": 0, "observed_rating_count": 0,
+        profiles, support = [], {"imported_profile_count": 0, "profile_count": 0,
+                                 "sample_profile_count": 0, "sample_profiles_excluded": True,
+                                 "nonempty_profiles": 0, "observed_rating_count": 0,
                                  "ratings_without_timezone_aware_timestamp": 0,
                                  "deletion_tombstones_ignored": 0, "profile_rating_counts": {}}
     metrics, rows = evaluate(movies, profiles)
@@ -187,6 +203,7 @@ def run(catalog_path, friends_path, output):
               "support": support, "evaluation": metrics,
               "protocol": {
                   "k": 3, "relevant_rating_minimum": 4, "minimum_earlier_ratings": 3,
+                  "sample_profiles": "kind=sample is excluded before reading profile data; kind=entered or missing legacy kind is eligible input; unknown kind is rejected.",
                   "split": "One latest eligible liked item per participant; strictly earlier timestamps only.",
                   "profile": "All participant ratings strictly before heldout timestamp; missing timestamp excludes profile.",
                   "candidates": "All catalog movies not rated in that training profile, including heldout movie.",
@@ -197,6 +214,7 @@ def run(catalog_path, friends_path, output):
                   "raw_ratings_published": False},
               "limitations": [
                   "No participant observations generated or inferred from film certificates, previous illustrative profiles or MovieLens.",
+                  "Sample profiles never count as human observations or baseline training; entered provenance is a supplied label, not independent verification.",
                   "Pending status and null metrics mean that no accuracy estimate is available.",
                   "Small convenience catalog and small participant group do not establish population accuracy.",
                   "Entry timestamps record when ratings were saved, not necessarily movie viewing dates.",

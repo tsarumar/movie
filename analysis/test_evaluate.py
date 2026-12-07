@@ -77,6 +77,72 @@ class EvaluationProtocolTests(unittest.TestCase):
         self.assertEqual(evaluate.timestamp("2026-01-01T10:00:00Z"),
                          evaluate.timestamp("2026-01-01T11:00:00+01:00"))
 
+    def test_150_sample_ratings_leave_human_results_pending(self):
+        # Generic fixtures only, kept in a temporary directory. They must never
+        # become participant observations or checked-in recommendation results.
+        movies = [{"id": str(i), "title": f"Fixture item {i}", "genres": ["test"]}
+                  for i in range(1, 16)]
+        profiles = [{"id": f"fixture-{p}", "alias": f"Fixture {p}", "kind": "sample",
+                     "ratings": {str(i): 5 for i in range(1, 16)},
+                     "times": {str(i): f"2026-01-01T10:{i:02d}:00Z" for i in range(1, 16)}}
+                    for p in range(10)]
+        self.assertEqual(sum(len(p["ratings"]) for p in profiles), 150)
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            catalog = folder / "catalog.js"
+            catalog.write_text("window.MOVIES = " + json.dumps(movies) + ";", encoding="utf-8")
+            exported = folder / "samples-only.json"
+            exported.write_text(json.dumps({"schema": "movie-picker-ratings-v1", "version": 1,
+                                           "catalogIds": [m["id"] for m in movies],
+                                           "profiles": profiles}), encoding="utf-8")
+            result = evaluate.run(catalog, exported, folder / "output")
+            self.assertEqual(result["support"]["sample_profile_count"], 10)
+            self.assertTrue(result["support"]["sample_profiles_excluded"])
+            self.assertEqual(result["support"]["imported_profile_count"], 10)
+            self.assertEqual(result["support"]["profile_count"], 0)
+            self.assertEqual(result["support"]["observed_rating_count"], 0)
+            self.assertEqual(result["evaluation"]["eligible_profiles"], 0)
+            self.assertEqual(result["status"], "pending_real_eligible_ratings")
+            self.assertTrue(all(m["precision_at_3"] is None and m["hit_rate_at_3"] is None
+                                for m in result["evaluation"]["methods"].values()))
+            self.assertEqual(len((folder / "output/evaluation_folds.csv").read_text().splitlines()), 1)
+
+    def test_sample_is_skipped_before_profile_data_and_unknown_kind_rejected(self):
+        payload = {"schema": "movie-picker-ratings-v1", "version": 1,
+                   "catalogIds": [m["id"] for m in self.movies],
+                   "profiles": [{"kind": "sample", "ratings": "not observations"}]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "fixture.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            profiles, support = evaluate.read_profiles(path, self.movies)
+            self.assertEqual(profiles, [])
+            self.assertEqual(support["sample_profile_count"], 1)
+            payload["profiles"][0]["kind"] = "unrecognized"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "kind"):
+                evaluate.read_profiles(path, self.movies)
+
+    def test_entered_and_legacy_profiles_remain_observations_samples_cannot_train_baseline(self):
+        payload = {"schema": "movie-picker-ratings-v1", "version": 1,
+                   "catalogIds": [m["id"] for m in self.movies],
+                   "profiles": [
+                       {"id": "fixture-entered", "kind": "entered", "ratings": {"1": 4, "2": 1, "3": 3, "4": 5},
+                        "times": {str(i): f"2026-01-01T10:0{i}:00Z" for i in range(1, 5)}},
+                       {"id": "fixture-legacy", "ratings": {}, "times": {}},
+                       {"id": "fixture-sample", "kind": "sample", "ratings": {"4": 5},
+                        "times": {"4": "2026-01-01T09:00:00Z"}}]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "fixture.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            profiles, support = evaluate.read_profiles(path, self.movies)
+            result, rows = evaluate.evaluate(self.movies, profiles)
+            self.assertEqual(support["profile_count"], 2)
+            self.assertEqual(support["observed_rating_count"], 4)
+            self.assertEqual(support["sample_profile_count"], 1)
+            self.assertEqual(result["eligible_profiles"], 1)
+            baseline = next(row for row in rows if row["method"] == "training_popularity")
+            self.assertEqual(baseline["baseline_training_events"], 3)
+
 
 if __name__ == "__main__":
     unittest.main()
