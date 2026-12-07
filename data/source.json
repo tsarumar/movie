@@ -1,0 +1,83 @@
+{
+  "dataset_title": "Netflix Movies and TV Shows",
+  "dataset_author": "Shivam Bansal",
+  "source_url": "https://www.kaggle.com/datasets/shivamb/netflix-shows",
+  "source_data_page": "https://www.kaggle.com/shivamb/netflix-shows/data",
+  "prior_download_endpoint": "https://www.kaggle.com/api/v1/datasets/download/shivamb/netflix-shows",
+  "provenance": "The existing course workspace contains this CSV and a download_data.py script that downloads this Kaggle dataset using the recorded endpoint. The original bytes were copied unchanged for this project; a fresh Kaggle download was not claimed.",
+  "source_snapshot_file": "netflix_titles_source.csv",
+  "source_snapshot_sha256": "7a3aaf076348237cef99e678025d2fed84b9212fddde5c09370e2a10cb9fc143",
+  "source_snapshot_bytes": 3000491,
+  "source_snapshot_rows": 7787,
+  "source_snapshot_movie_rows": 5377,
+  "source_snapshot_tv_rows": 2410,
+  "source_snapshot_unique_show_ids": 7787,
+  "source_snapshot_release_year_range": [
+    1925,
+    2021
+  ],
+  "snapshot_statement": "This is a historical source snapshot with 7,787 listings and release years through 2021. It is not a live Netflix catalog, a streaming-availability check or the latest Kaggle version. Its exact upstream version number was not established.",
+  "license_as_declared": "CC0: Public Domain",
+  "license_evidence_urls": [
+    "https://www.kaggle.com/shivamb/netflix-shows/data",
+    "https://github.com/neondatabase/postgres-sample-dbs/blob/main/README.md"
+  ],
+  "license_checked_on": "2026-12-07",
+  "license_evidence_note": "Kaggle search result for the dataset data card declares CC0: Public Domain; Neon's sample-database README links the same source and repeats the declared license.",
+  "selected_catalog_rows": 15,
+  "selection_statement": "A deliberately small convenience selection of 15 familiar films spanning action/science fiction, drama, comedy, family and horror. It is not a random or representative sample. No films or descriptions were generated.",
+  "selected_ids": [
+    "s2980",
+    "s6649",
+    "s1788",
+    "s6885",
+    "s6534",
+    "s3950",
+    "s6501",
+    "s5907",
+    "s6730",
+    "s4208",
+    "s3421",
+    "s6603",
+    "s6253",
+    "s6243",
+    "s3020"
+  ],
+  "selected_titles": [
+    "Inception",
+    "The Matrix",
+    "Django Unchained",
+    "The Social Network",
+    "The King's Speech",
+    "Marriage Story",
+    "The Intouchables",
+    "Superbad",
+    "The Other Guys",
+    "Monty Python and the Holy Grail",
+    "Klaus",
+    "The Little Prince",
+    "The Croods",
+    "The Conjuring",
+    "Insidious"
+  ],
+  "unavailable_requested_title_replacements": {
+    "The Dark Knight": "Django Unchained",
+    "Groundhog Day": "Monty Python and the Holy Grail",
+    "Kung Fu Panda": "Klaus",
+    "How to Train Your Dragon": "The Little Prince"
+  },
+  "transformations": {
+    "id": "show_id copied unchanged",
+    "title": "title copied unchanged",
+    "genres": "listed_in split on commas and surrounding whitespace removed",
+    "description": "description copied unchanged",
+    "year": "release_year converted to integer",
+    "duration": "duration copied unchanged",
+    "certificate": "rating copied unchanged: this is an age/content certificate, not a user score",
+    "director": "director copied unchanged",
+    "image": "Local original SVG artwork path assigned by this project; no source poster is asserted"
+  },
+  "friend_ratings_included": false,
+  "friend_ratings_statement": "No synthetic, illustrative or previous-course generated preference ratings are included. Genuine participant ratings must be collected separately. Metadata certificates are not preference scores.",
+  "catalog_size_limitation": "When all 15 catalog items have been rated by a participant, there are no unseen items left to recommend. The interface must handle that state explicitly or use an expanded recommendation catalog."
+}

@@ -1,0 +1,8 @@
+qa/
+analysis/private/
+__pycache__/
+*.log
+*.pyc
+analysis/local_data/
+data/private/
+deliverables/

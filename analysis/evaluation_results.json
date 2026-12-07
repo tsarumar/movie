@@ -1,0 +1,67 @@
+{
+  "generated_utc": "2026-12-07T18:29:16.981252+00:00",
+  "status": "pending_real_eligible_ratings",
+  "catalog_size": 15,
+  "catalog_sha256": "3dc01412de91fb66d3625ec2f4020e39482bdef7105daaa03d1d5625dafa2385",
+  "friends_export_provided": false,
+  "friends_export_sha256": null,
+  "support": {
+    "profile_count": 0,
+    "nonempty_profiles": 0,
+    "observed_rating_count": 0,
+    "ratings_without_timezone_aware_timestamp": 0,
+    "deletion_tombstones_ignored": 0,
+    "profile_rating_counts": {}
+  },
+  "evaluation": {
+    "status": "pending_real_eligible_ratings",
+    "eligible_profiles": 0,
+    "skipped_profiles": {},
+    "methods": {
+      "signed_cosine": {
+        "precision_at_3": null,
+        "hit_rate_at_3": null,
+        "eligible_profiles": 0,
+        "mean_candidate_count": null,
+        "folds_with_fewer_than_three_candidates": 0
+      },
+      "signed_jaccard": {
+        "precision_at_3": null,
+        "hit_rate_at_3": null,
+        "eligible_profiles": 0,
+        "mean_candidate_count": null,
+        "folds_with_fewer_than_three_candidates": 0
+      },
+      "training_popularity": {
+        "precision_at_3": null,
+        "hit_rate_at_3": null,
+        "eligible_profiles": 0,
+        "mean_candidate_count": null,
+        "folds_with_fewer_than_three_candidates": 0
+      }
+    }
+  },
+  "protocol": {
+    "k": 3,
+    "relevant_rating_minimum": 4,
+    "minimum_earlier_ratings": 3,
+    "split": "One latest eligible liked item per participant; strictly earlier timestamps only.",
+    "profile": "All participant ratings strictly before heldout timestamp; missing timestamp excludes profile.",
+    "candidates": "All catalog movies not rated in that training profile, including heldout movie.",
+    "baseline": "Per fold, count likes>=4 from all participant ratings strictly before holdout time; tie by training mean then catalog id.",
+    "signed_content": "sum((rating-3)*similarity(candidate,rated))/sum(abs(rating-3)); all rated items excluded; neutral-only gives no recommendations.",
+    "precision": "hit/3, even with fewer than3 candidates; one relevant holdout limits Precision@3 to1/3.",
+    "hit_rate": "Fraction of eligible participants with heldout liked movie in top3.",
+    "raw_ratings_published": false
+  },
+  "limitations": [
+    "No participant observations generated or inferred from film certificates, previous illustrative profiles or MovieLens.",
+    "Pending status and null metrics mean that no accuracy estimate is available.",
+    "Small convenience catalog and small participant group do not establish population accuracy.",
+    "Entry timestamps record when ratings were saved, not necessarily movie viewing dates.",
+    "Edits retain only the exported latest value/time, so this is not a full historical event replay.",
+    "After14 training ratings only one candidate remains; this makes retrieval easier and is reported.",
+    "Silhouette, genre coverage, correctness tests and runtime are separate from recommendation quality.",
+    "Raw participant ids, aliases, item ratings and timestamps are omitted from public evaluation outputs."
+  ]
+}

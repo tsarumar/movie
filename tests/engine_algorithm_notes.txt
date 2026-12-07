@@ -1,0 +1,80 @@
+MOVIE ENGINE - ALGORITHM AND INTEGRATION NOTES
+
+Files: site/engine.js; tests/engine.test.cjs.
+Run checks with: node --test tests/engine.test.cjs (from Course313_Project).
+The engine has no dependencies, network requests or external storage.
+
+API
+Browser: MovieEngine; Node/CommonJS: require('./site/engine.js').
+features(movies) -> {vectors, names}.
+cluster(movies) -> {labels, groups, algorithm, k, silhouette, comparisons,
+                    features, featureNames}.
+recommend(movies, ratings, method = 'cosine') -> [{id, score, reason}].
+cosine(a, b), jaccard(a, b), silhouette(vectors, labels) are public helpers.
+Group IDs and labels start at zero. Movie IDs retain their input types.
+Each recommendation includes its ID; join it with the original movie data.
+
+FEATURES
+Only genres enter features. IDs, titles, years, descriptions and ratings
+are never clustering features. Trim/lowercase/deduplicate genre strings.
+Build the alphabetically sorted vocabulary and use a binary presence vector.
+Divide each vector by its L2 length. Missing genres produce an all-zero vector.
+No human-derived labels or synthetic ratings are used by clustering.
+
+CLUSTERING
+Evaluate k = 2 through min(5, n-1, distinct feature profiles). Standard
+K-means uses Euclidean distances and arithmetic mean centers. Each k has
+12 seeded K-means++ starts; retain the run with minimum within-cluster
+squared error. The second method is average-linkage agglomerative clustering
+using the arithmetic mean of all pairwise Euclidean distances between groups.
+Both algorithms are deterministic in fixed movie order. Equal-distance
+merges use first encountered indices; initial seeds are fixed.
+
+Compute Euclidean silhouette, not cosine silhouette: each title compares
+mean distance to its own other members (a) with smallest mean distance to
+another group (b), s = (b-a)/max(a,b). Singletons score zero, as do all-zero
+distance situations. Average per-title scores, not per-group averages.
+Select the largest silhouette. Ties within 1e-10 favor smaller k, then
+K-means as the fixed simple-method priority. Wall-clock time is measured
+for disclosure, not used to break ties: timing jitter would change results.
+The comparison milliseconds include algorithm execution plus silhouette.
+Zero/one distinct profile or fewer than three titles uses a single group;
+an empty catalog returns k=0, no groups, silhouette=0.
+
+L2-normalized genre vectors satisfy squared Euclidean distance =
+2*(1-cosine) for two nonzero vectors. K-means nevertheless remains a
+Euclidean arithmetic-centroid algorithm; it is not spherical K-means.
+Zero vectors are an explicit exception to that distance identity.
+Group names use their two most frequent genres, with alphabetical tie breaks.
+They are descriptive labels, not validated human categories.
+
+RECOMMENDATION
+ratings is an object keyed by movie ID. Ignore unknown IDs, inherited
+properties, nonnumeric/NaN/infinite ratings, and values outside 1..5.
+Any valid rated movie is excluded, even if its rating is neutral (3).
+For each unseen candidate c:
+ score(c) = sum((rating(i)-3)*similarity(c,i)) / sum(abs(rating(i)-3)).
+Only valid non-neutral ratings contribute. A lack of such preferences gives
+[]: the UI should show the cold-start browse/rate message. Scores lie in
+[-1,1]. They are genre preference scores, never predicted 1-to-5 stars,
+probabilities, calibrated quality or verified human satisfaction.
+Conflicting preferences may cancel to zero. A zero score can mean no overlap
+or balanced positive/negative contributions; the reason text distinguishes it.
+Disliked overlap lowers a candidate. Titles without overlap can therefore
+rank ahead of titles sharing disliked genres.
+
+Optional method 'jaccard' applies set intersection/union to the same genre
+presence features and retains the identical weighting/normalization formula.
+The jaccard helper accepts either genre-string arrays or numeric vectors.
+Two empty vectors/sets have similarity zero rather than one.
+Cosine is zero for invalid, zero-length or unequal-sized numeric vectors.
+
+CHECKS AND SCOPE
+Tests include hand-calculated silhouette and scores, determinism, independence
+from movie rating metadata, duplicate/case-normalized genres, zero vectors,
+small/identical inputs, malformed ratings, cold start, dislike penalties,
+cosine vs Jaccard, unique IDs, singleton silhouette, a 15-title fixture and
+the browser-global export. Fixtures are software tests, not user-study data.
+The cluster score measures separation of this small genre representation.
+It does not establish recommendation relevance to people; that needs
+independent human ratings or user evaluation, reported as such.

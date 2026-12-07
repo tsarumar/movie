@@ -1,0 +1,43 @@
+PROJECT TOPIC DECLARATION
+Exploration of internet resources - CEZ course 313
+Prepared 7 December 2026
+
+Project group
+Omar Zid - individual project. This is the prepared membership assumption;
+confirm it before submission if the teacher requires a multi-person group.
+
+Topic
+Movie Picker: a simple Netflix-style application for browsing films, collecting
+ratings and recommending films the selected person has not rated.
+
+Dataset link
+https://www.kaggle.com/datasets/shivamb/netflix-shows
+Netflix Movies and TV Shows by Shivam Bansal, declared CC0: Public Domain.
+The saved historical source has 7,787 listings, including 5,377 movies. This
+project uses 15 actual movie records, with descriptions, genres and other
+metadata. Original genre illustrations are supplied instead of official posters.
+
+Recommender plan
+Collect genuine friends' ratings of 10 seen items from the 15-film list, using
+separate aliases and a 1-5 scale. Compare cosine and Jaccard similarity on genre
+features. For each unrated film, combine similarities with signed weights
+rating-3, so likes add evidence and dislikes subtract it. Exclude all rated films.
+Cosine is the default for an interpretable calculation; it is not claimed to be
+more accurate before real evaluation. Profiles and files are imported/exported
+manually; there are no accounts or automatic server submissions.
+
+Clustering plan
+Represent genres by 10 normalized binary features. Compare K-means and
+average-linkage clustering for k=2,3,4,5 with the same Euclidean silhouette.
+Use the best separated grouping to filter/browse similar films. The executed
+catalog comparison selects average-linkage, k=5, silhouette 0.474331.
+
+Evaluation and present status
+Compare signed cosine, signed Jaccard and a training-only popularity baseline
+using the latest eligible liked movie held out per person. Report actual support,
+HitRate@3, Precision@3 and limitations after genuine responses are available.
+At preparation there are 0 genuine responses, so no human accuracy is claimed.
+The form and code are prepared; collection and Moodle submission remain pending.
+
+Declaration submission page
+https://cez.wi.pb.edu.pl/mod/assign/view.php?id=23492

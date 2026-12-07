@@ -1,0 +1,1118 @@
+{
+  "catalog": "Historical Netflix convenience selection: 15 actual catalog records.",
+  "generatedAt": "2026-12-07T18:25:50.699Z",
+  "nodeVersion": "v22.23.4",
+  "sourceFiles": {
+    "catalog": "site/catalog.js",
+    "engine": "site/engine.js"
+  },
+  "sourceSha256": {
+    "catalog": "3dc01412de91fb66d3625ec2f4020e39482bdef7105daaa03d1d5625dafa2385",
+    "engine": "c36eba8312b68cad061dd7b84921b4b0571ebc263b607a43d757db09dcfab4f0"
+  },
+  "model": {
+    "input": "Genres only; descriptions, year, certificate, title and participant ratings do not enter clustering.",
+    "preprocessing": "Trim, lowercase and deduplicate genres; binary vocabulary; L2 normalize each vector.",
+    "distance": "Euclidean distance on L2-normalized binary genre vectors.",
+    "kmeans": "12 deterministic K-means++ starts per k; retain minimum inertia; arithmetic centers; maximum 100 iterations per start.",
+    "agglomerative": "Average linkage: mean of all pairwise Euclidean distances across the two candidate groups.",
+    "selection": "Highest mean Euclidean silhouette; tie tolerance 1e-10; then smaller k, then fixed K-means priority.",
+    "silhouette": "(b-a)/max(a,b), with singleton and zero-distance cases scoring zero.",
+    "timing": "One measured invocation in this Node process; includes clustering plus silhouette. Timings are machine/load dependent, not universal algorithm speed claims, and not a selection tie-break.",
+    "limits": "Separation of 15 convenience-selected genre vectors does not measure human recommendation accuracy. No participant responses are present."
+  },
+  "selected": {
+    "algorithm": "Average-linkage",
+    "k": 5,
+    "silhouette": 0.47433099474307133,
+    "labels": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4
+    ],
+    "groups": [
+      {
+        "id": 0,
+        "name": "Action & Adventure / Sci-Fi & Fantasy",
+        "keywords": [
+          "action & adventure",
+          "sci-fi & fantasy"
+        ],
+        "movieIds": [
+          "s2980",
+          "s6649"
+        ],
+        "titles": [
+          "Inception",
+          "The Matrix"
+        ]
+      },
+      {
+        "id": 1,
+        "name": "Dramas / International Movies",
+        "keywords": [
+          "dramas",
+          "international movies"
+        ],
+        "movieIds": [
+          "s1788",
+          "s6885",
+          "s6534",
+          "s3950",
+          "s6501"
+        ],
+        "titles": [
+          "Django Unchained",
+          "The Social Network",
+          "The King's Speech",
+          "Marriage Story",
+          "The Intouchables"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Comedies / Action & Adventure",
+        "keywords": [
+          "comedies",
+          "action & adventure"
+        ],
+        "movieIds": [
+          "s5907",
+          "s6730",
+          "s4208"
+        ],
+        "titles": [
+          "Superbad",
+          "The Other Guys",
+          "Monty Python and the Holy Grail"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Children & Family Movies / Comedies",
+        "keywords": [
+          "children & family movies",
+          "comedies"
+        ],
+        "movieIds": [
+          "s3421",
+          "s6603",
+          "s6253"
+        ],
+        "titles": [
+          "Klaus",
+          "The Little Prince",
+          "The Croods"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "Horror Movies / Thrillers",
+        "keywords": [
+          "horror movies",
+          "thrillers"
+        ],
+        "movieIds": [
+          "s6243",
+          "s3020"
+        ],
+        "titles": [
+          "The Conjuring",
+          "Insidious"
+        ]
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "algorithm": "K-means",
+      "k": 2,
+      "silhouette": 0.23203159895351916,
+      "milliseconds": 10.29379999999999
+    },
+    {
+      "algorithm": "Average-linkage",
+      "k": 2,
+      "silhouette": 0.20619114730711513,
+      "milliseconds": 2.697499999999991
+    },
+    {
+      "algorithm": "K-means",
+      "k": 3,
+      "silhouette": 0.32544663890640035,
+      "milliseconds": 5.833700000000007
+    },
+    {
+      "algorithm": "Average-linkage",
+      "k": 3,
+      "silhouette": 0.32544663890640035,
+      "milliseconds": 1.804300000000012
+    },
+    {
+      "algorithm": "K-means",
+      "k": 4,
+      "silhouette": 0.425691603808623,
+      "milliseconds": 3.5426000000000073
+    },
+    {
+      "algorithm": "Average-linkage",
+      "k": 4,
+      "silhouette": 0.4161223333508582,
+      "milliseconds": 0.8632999999999953
+    },
+    {
+      "algorithm": "K-means",
+      "k": 5,
+      "silhouette": 0.41843486150490683,
+      "milliseconds": 6.416899999999998
+    },
+    {
+      "algorithm": "Average-linkage",
+      "k": 5,
+      "silhouette": 0.47433099474307133,
+      "milliseconds": 1.093199999999996
+    }
+  ],
+  "featureNames": [
+    "action & adventure",
+    "children & family movies",
+    "classic movies",
+    "comedies",
+    "cult movies",
+    "dramas",
+    "horror movies",
+    "international movies",
+    "sci-fi & fantasy",
+    "thrillers"
+  ],
+  "movies": [
+    {
+      "id": "s2980",
+      "title": "Inception",
+      "genres": [
+        "Action & Adventure",
+        "Sci-Fi & Fantasy",
+        "Thrillers"
+      ],
+      "group": 0,
+      "features": [
+        0.5773502691896258,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.5773502691896258,
+        0.5773502691896258
+      ]
+    },
+    {
+      "id": "s6649",
+      "title": "The Matrix",
+      "genres": [
+        "Action & Adventure",
+        "Sci-Fi & Fantasy"
+      ],
+      "group": 0,
+      "features": [
+        0.7071067811865475,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.7071067811865475,
+        0
+      ]
+    },
+    {
+      "id": "s1788",
+      "title": "Django Unchained",
+      "genres": [
+        "Action & Adventure",
+        "Dramas"
+      ],
+      "group": 1,
+      "features": [
+        0.7071067811865475,
+        0,
+        0,
+        0,
+        0,
+        0.7071067811865475,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "s6885",
+      "title": "The Social Network",
+      "genres": [
+        "Dramas"
+      ],
+      "group": 1,
+      "features": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "s6534",
+      "title": "The King's Speech",
+      "genres": [
+        "Dramas",
+        "International Movies"
+      ],
+      "group": 1,
+      "features": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.7071067811865475,
+        0,
+        0.7071067811865475,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "s3950",
+      "title": "Marriage Story",
+      "genres": [
+        "Dramas"
+      ],
+      "group": 1,
+      "features": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "s6501",
+      "title": "The Intouchables",
+      "genres": [
+        "Comedies",
+        "Dramas",
+        "International Movies"
+      ],
+      "group": 1,
+      "features": [
+        0,
+        0,
+        0,
+        0.5773502691896258,
+        0,
+        0.5773502691896258,
+        0,
+        0.5773502691896258,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "s5907",
+      "title": "Superbad",
+      "genres": [
+        "Comedies",
+        "Cult Movies"
+      ],
+      "group": 2,
+      "features": [
+        0,
+        0,
+        0,
+        0.7071067811865475,
+        0.7071067811865475,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "s6730",
+      "title": "The Other Guys",
+      "genres": [
+        "Action & Adventure",
+        "Comedies"
+      ],
+      "group": 2,
+      "features": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865475,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "s4208",
+      "title": "Monty Python and the Holy Grail",
+      "genres": [
+        "Action & Adventure",
+        "Classic Movies",
+        "Comedies"
+      ],
+      "group": 2,
+      "features": [
+        0.5773502691896258,
+        0,
+        0.5773502691896258,
+        0.5773502691896258,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "s3421",
+      "title": "Klaus",
+      "genres": [
+        "Children & Family Movies",
+        "Comedies"
+      ],
+      "group": 3,
+      "features": [
+        0,
+        0.7071067811865475,
+        0,
+        0.7071067811865475,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "s6603",
+      "title": "The Little Prince",
+      "genres": [
+        "Children & Family Movies"
+      ],
+      "group": 3,
+      "features": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "s6253",
+      "title": "The Croods",
+      "genres": [
+        "Children & Family Movies",
+        "Comedies"
+      ],
+      "group": 3,
+      "features": [
+        0,
+        0.7071067811865475,
+        0,
+        0.7071067811865475,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "s6243",
+      "title": "The Conjuring",
+      "genres": [
+        "Horror Movies",
+        "Thrillers"
+      ],
+      "group": 4,
+      "features": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865475
+      ]
+    },
+    {
+      "id": "s3020",
+      "title": "Insidious",
+      "genres": [
+        "Horror Movies",
+        "Thrillers"
+      ],
+      "group": 4,
+      "features": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865475
+      ]
+    }
+  ],
+  "pairwise": {
+    "ordering": [
+      {
+        "id": "s2980",
+        "title": "Inception"
+      },
+      {
+        "id": "s6649",
+        "title": "The Matrix"
+      },
+      {
+        "id": "s1788",
+        "title": "Django Unchained"
+      },
+      {
+        "id": "s6885",
+        "title": "The Social Network"
+      },
+      {
+        "id": "s6534",
+        "title": "The King's Speech"
+      },
+      {
+        "id": "s3950",
+        "title": "Marriage Story"
+      },
+      {
+        "id": "s6501",
+        "title": "The Intouchables"
+      },
+      {
+        "id": "s5907",
+        "title": "Superbad"
+      },
+      {
+        "id": "s6730",
+        "title": "The Other Guys"
+      },
+      {
+        "id": "s4208",
+        "title": "Monty Python and the Holy Grail"
+      },
+      {
+        "id": "s3421",
+        "title": "Klaus"
+      },
+      {
+        "id": "s6603",
+        "title": "The Little Prince"
+      },
+      {
+        "id": "s6253",
+        "title": "The Croods"
+      },
+      {
+        "id": "s6243",
+        "title": "The Conjuring"
+      },
+      {
+        "id": "s3020",
+        "title": "Insidious"
+      }
+    ],
+    "cosine": [
+      [
+        1,
+        0.816496580927726,
+        0.408248290463863,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.408248290463863,
+        0.33333333333333337,
+        0,
+        0,
+        0,
+        0.408248290463863,
+        0.408248290463863
+      ],
+      [
+        0.816496580927726,
+        1,
+        0.5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.5,
+        0.408248290463863,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.408248290463863,
+        0.5,
+        1,
+        0.7071067811865476,
+        0.5,
+        0.7071067811865476,
+        0.408248290463863,
+        0,
+        0.5,
+        0.408248290463863,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0.7071067811865476,
+        1,
+        0.7071067811865476,
+        1,
+        0.5773502691896258,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0.5,
+        0.7071067811865476,
+        1,
+        0.7071067811865476,
+        0.816496580927726,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0.7071067811865476,
+        1,
+        0.7071067811865476,
+        1,
+        0.5773502691896258,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0.408248290463863,
+        0.5773502691896258,
+        0.816496580927726,
+        0.5773502691896258,
+        1,
+        0.408248290463863,
+        0.408248290463863,
+        0.33333333333333337,
+        0.408248290463863,
+        0,
+        0.408248290463863,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.408248290463863,
+        1,
+        0.5,
+        0.408248290463863,
+        0.5,
+        0,
+        0.5,
+        0,
+        0
+      ],
+      [
+        0.408248290463863,
+        0.5,
+        0.5,
+        0,
+        0,
+        0,
+        0.408248290463863,
+        0.5,
+        1,
+        0.816496580927726,
+        0.5,
+        0,
+        0.5,
+        0,
+        0
+      ],
+      [
+        0.33333333333333337,
+        0.408248290463863,
+        0.408248290463863,
+        0,
+        0,
+        0,
+        0.33333333333333337,
+        0.408248290463863,
+        0.816496580927726,
+        1,
+        0.408248290463863,
+        0,
+        0.408248290463863,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.408248290463863,
+        0.5,
+        0.5,
+        0.408248290463863,
+        1,
+        0.7071067811865476,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.7071067811865476,
+        1,
+        0.7071067811865476,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.408248290463863,
+        0.5,
+        0.5,
+        0.408248290463863,
+        1,
+        0.7071067811865476,
+        1,
+        0,
+        0
+      ],
+      [
+        0.408248290463863,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0.408248290463863,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    ],
+    "jaccard": [
+      [
+        1,
+        0.6666666666666666,
+        0.25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.25,
+        0.2,
+        0,
+        0,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.6666666666666666,
+        1,
+        0.3333333333333333,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.3333333333333333,
+        0.25,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.25,
+        0.3333333333333333,
+        1,
+        0.5,
+        0.3333333333333333,
+        0.5,
+        0.25,
+        0,
+        0.3333333333333333,
+        0.25,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0.5,
+        1,
+        0.5,
+        1,
+        0.3333333333333333,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0.3333333333333333,
+        0.5,
+        1,
+        0.5,
+        0.6666666666666666,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0.5,
+        1,
+        0.5,
+        1,
+        0.3333333333333333,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0.25,
+        0.3333333333333333,
+        0.6666666666666666,
+        0.3333333333333333,
+        1,
+        0.25,
+        0.25,
+        0.2,
+        0.25,
+        0,
+        0.25,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.25,
+        1,
+        0.3333333333333333,
+        0.25,
+        0.3333333333333333,
+        0,
+        0.3333333333333333,
+        0,
+        0
+      ],
+      [
+        0.25,
+        0.3333333333333333,
+        0.3333333333333333,
+        0,
+        0,
+        0,
+        0.25,
+        0.3333333333333333,
+        1,
+        0.6666666666666666,
+        0.3333333333333333,
+        0,
+        0.3333333333333333,
+        0,
+        0
+      ],
+      [
+        0.2,
+        0.25,
+        0.25,
+        0,
+        0,
+        0,
+        0.2,
+        0.25,
+        0.6666666666666666,
+        1,
+        0.25,
+        0,
+        0.25,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.25,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.25,
+        1,
+        0.5,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.5,
+        1,
+        0.5,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.25,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.25,
+        1,
+        0.5,
+        1,
+        0,
+        0
+      ],
+      [
+        0.25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0.25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    ]
+  },
+  "workedExample": {
+    "status": "Illustrative arithmetic only, not a human response or evaluation dataset.",
+    "ratedTitle": "Inception",
+    "illustrativeRating": 5,
+    "candidateTitle": "The Matrix",
+    "sharedGenres": [
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "cosineSimilarity": 0.816496580927726,
+    "jaccardSimilarity": 0.6666666666666666,
+    "cosinePreferenceScore": 0.816496580927726,
+    "formula": "((5 - 3) * cosine(candidate, Inception)) / abs(5 - 3) = cosine(candidate, Inception)"
+  },
+  "checks": {
+    "deterministicLabels": true,
+    "deterministicSelection": true,
+    "candidateCount": 8,
+    "allScoresFinite": true,
+    "coldStartEmpty": true,
+    "neutralOnlyEmpty": true,
+    "groupsMatchLabels": true
+  }
+}

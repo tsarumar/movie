@@ -1,0 +1,84 @@
+OMAR ZID - MOVIE PICKER
+START HERE - 7 December 2026
+
+This is the project for CEZ course 313, Exploration of internet resources.
+It is a movie application, not the earlier robotics package.
+
+OPEN IT
+1. If this arrived as a ZIP, choose Extract All. Keep the whole folder together.
+2. Open site/index.html in Edge, Chrome or Firefox. If it shows code, right-click
+   the file, choose Open with, then choose a browser. No installation is needed.
+3. Keep this guide and the PDF report handy. The report is in site/documents.
+
+WHAT THE WORDS MEAN
+A catalog is the film list. A profile stores one person's answers.
+Clustering puts films with similar genres into groups.
+A recommendation suggests films that person has not rated yet.
+
+FIVE-MINUTE SHOWCASE
+1. Movies: show one film's image, description and genres. Search Inception, then
+   clear the search. Choose a group, then return to All groups.
+2. Use your own profile. Rate three films you have actually seen, honestly.
+   Choose 1-5: 1 disliked a lot, 3 neutral, 5 loved. Leave unseen films blank.
+3. For you: show the recommendations and their explanations. Switch Cosine to
+   Jaccard and compare. A match score is not a predicted star rating.
+4. Collect ratings: show the profile count, Save this profile and Import ratings.
+   The site does not send files to Omar: people must share exports manually.
+5. Project & steps: show the clustering comparison and the worked calculation.
+   The arithmetic example gives The Matrix 0.8165 from a hypothetical Inception 5.
+   It is an example, not a collected response. Open the PDF report.
+
+ONE SUGGESTED DAY (ADJUST THE TIMES; THIS IS NOT A COMPLETION GUARANTEE)
+09:00-09:30 Open the files; read the task and pages 1-2 of the report.
+09:30-10:15 Try search, filters, profiles and honest personal ratings.
+10:15-10:30 Break.
+10:30-11:15 Read the formula and practice explaining groups and recommendations.
+11:15-12:15 Start real friend collection. Each person should rate 10 seen films
+            from the 15. Do not guess missing answers to reach the target.
+12:15-13:00 Lunch.
+13:00-14:00 Continue collection as friends are available; import their files.
+14:00-14:30 Save the whole collection and CSV; check the rows and profile counts.
+14:30-14:45 Break.
+14:45-15:30 If the data are eligible, follow the evaluator README with help and
+            update the report. Otherwise record exactly what remains pending.
+15:30-16:00 Practice the showcase; prepare the three separate Moodle submissions.
+Collection may take longer than one day. The number of friends is not specified
+in the visible task: confirm any teacher expectation rather than inventing it.
+
+HOW TO COLLECT GENUINE ANSWERS
+Use New profile and a code such as F01 for each friend. They enter their own
+answers to 10 seen films, then Save this profile. A friend on another computer
+sends that downloaded JSON file to Omar. Omar uses Import ratings and then
+Save whole collection and Save dataset CSV. Do not use the same profile for two
+people. If downloads are blocked, expand If file downloads are blocked and copy
+the entire profile backup text; Omar can paste it into the import box.
+
+BEFORE LEAVING A UNIVERSITY COMPUTER
+Save the whole collection, CSV and notes somewhere you can keep. Open the saved
+files to check them. Local browser storage is not a server backup and may be
+cleared. Do not publish participants' answers or names without their agreement.
+
+CURRENT STATUS AND WHAT STILL HAS TO HAPPEN
+The software and real 15-film catalog are prepared. The checked-in genuine
+collection is empty: 0 responses. The empty CSV is a template, not completed data.
+12 engine checks and 7 evaluator checks passed; that is not human accuracy.
+Collect responses, inspect them, evaluate when possible and update the PDF.
+Confirm Omar's individual project membership if the teacher expects groupwork.
+
+THREE SEPARATE MOODLE SUBMISSIONS STILL NEED TO BE MADE
+1. Topic declaration: use TOPIC_DECLARATION.txt after confirming membership.
+   https://cez.wi.pb.edu.pl/mod/assign/view.php?id=23492
+2. Dataset: catalog.csv + actual exported friends_ratings.csv + DATASET_README.txt.
+   Do not submit a header-only file as if friends had answered.
+   https://cez.wi.pb.edu.pl/mod/assign/view.php?id=23258
+3. Final project: application code and PDF documentation.
+   https://cez.wi.pb.edu.pl/mod/assign/view.php?id=15874
+This package does not upload or submit anything for you.
+
+IF SOMETHING GOES WRONG
+Missing images: extract/copy the complete folder again.
+No suggestions: rate a film above or below 3. All-neutral answers give no profile.
+All 15 rated: there are no unseen films left; do not make a fake new person.
+Import error: use the original complete JSON export for this catalog.
+Blocked storage: download a backup before closing the page.
+Write the exact problem and ask for help instead of inventing a successful result.
