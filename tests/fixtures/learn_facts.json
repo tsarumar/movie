@@ -1,0 +1,594 @@
+{
+  "provenance": {
+    "generated_utc": "2026-12-07T23:49:48.530Z",
+    "node": "v24.22.1",
+    "source": "Computed directly from this project catalog and MovieEngine. Teaching profiles are explicit worked examples, not human ratings.",
+    "sha256": {
+      "site/catalog.js": "3dc01412de91fb66d3625ec2f4020e39482bdef7105daaa03d1d5625dafa2385",
+      "site/engine.js": "c36eba8312b68cad061dd7b84921b4b0571ebc263b607a43d757db09dcfab4f0"
+    }
+  },
+  "catalog": {
+    "movie_count": 15,
+    "genre_feature_count": 10,
+    "genre_features": [
+      "action & adventure",
+      "children & family movies",
+      "classic movies",
+      "comedies",
+      "cult movies",
+      "dramas",
+      "horror movies",
+      "international movies",
+      "sci-fi & fantasy",
+      "thrillers"
+    ],
+    "metadata_used_by_model": "Genres only. Description, year, director, artwork and certificate are displayed but not used in similarity or clustering.",
+    "certificate_note": "PG-13, R and similar certificates are age/content classifications, not star preferences."
+  },
+  "similarity_worked_example": {
+    "first": {
+      "id": "s2980",
+      "title": "Inception",
+      "genres": [
+        "Action & Adventure",
+        "Sci-Fi & Fantasy",
+        "Thrillers"
+      ]
+    },
+    "second": {
+      "id": "s6649",
+      "title": "The Matrix",
+      "genres": [
+        "Action & Adventure",
+        "Sci-Fi & Fantasy"
+      ]
+    },
+    "shared_genres": [
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "shared_count": 2,
+    "union_count": 3,
+    "cosine": 0.816496580927726,
+    "cosine_formula": "2 / sqrt(3 * 2)",
+    "jaccard": 0.6666666666666666,
+    "jaccard_formula": "2 / 3",
+    "normalization_note": "Each present genre is 1/sqrt(number of genres) in the engine feature vector. Binary genre cosine has the same result."
+  },
+  "single_rating_examples": [
+    {
+      "inception_rating": 1,
+      "weight": -2,
+      "candidate_count": 14,
+      "matrix_cosine_score": -0.816496580927726,
+      "ranked_movie_ids": [
+        "s3421",
+        "s3950",
+        "s5907",
+        "s6253",
+        "s6501",
+        "s6534",
+        "s6603",
+        "s6885",
+        "s4208",
+        "s1788",
+        "s3020",
+        "s6243",
+        "s6730",
+        "s6649"
+      ]
+    },
+    {
+      "inception_rating": 2,
+      "weight": -1,
+      "candidate_count": 14,
+      "matrix_cosine_score": -0.816496580927726,
+      "ranked_movie_ids": [
+        "s3421",
+        "s3950",
+        "s5907",
+        "s6253",
+        "s6501",
+        "s6534",
+        "s6603",
+        "s6885",
+        "s4208",
+        "s1788",
+        "s3020",
+        "s6243",
+        "s6730",
+        "s6649"
+      ]
+    },
+    {
+      "inception_rating": 3,
+      "weight": 0,
+      "candidate_count": 0,
+      "matrix_cosine_score": null,
+      "ranked_movie_ids": []
+    },
+    {
+      "inception_rating": 4,
+      "weight": 1,
+      "candidate_count": 14,
+      "matrix_cosine_score": 0.816496580927726,
+      "ranked_movie_ids": [
+        "s6649",
+        "s1788",
+        "s3020",
+        "s6243",
+        "s6730",
+        "s4208",
+        "s3421",
+        "s3950",
+        "s5907",
+        "s6253",
+        "s6501",
+        "s6534",
+        "s6603",
+        "s6885"
+      ]
+    },
+    {
+      "inception_rating": 5,
+      "weight": 2,
+      "candidate_count": 14,
+      "matrix_cosine_score": 0.816496580927726,
+      "ranked_movie_ids": [
+        "s6649",
+        "s1788",
+        "s3020",
+        "s6243",
+        "s6730",
+        "s4208",
+        "s3421",
+        "s3950",
+        "s5907",
+        "s6253",
+        "s6501",
+        "s6534",
+        "s6603",
+        "s6885"
+      ]
+    }
+  ],
+  "two_rating_worked_example": {
+    "ratings": {
+      "s2980": 5,
+      "s3020": 1
+    },
+    "labels": {
+      "s2980": "Inception liked at 5 stars",
+      "s3020": "Insidious disliked at 1 star"
+    },
+    "weights": {
+      "s2980": 2,
+      "s3020": -2
+    },
+    "denominator": 4,
+    "formula": "[2 * sim(candidate, Inception) - 2 * sim(candidate, Insidious)] / 4",
+    "candidate_scores": {
+      "s6649": {
+        "title": "The Matrix",
+        "cosine": 0.408248290463863,
+        "jaccard": 0.3333333333333333
+      },
+      "s1788": {
+        "title": "Django Unchained",
+        "cosine": 0.2041241452319315,
+        "jaccard": 0.125
+      },
+      "s6730": {
+        "title": "The Other Guys",
+        "cosine": 0.2041241452319315,
+        "jaccard": 0.125
+      },
+      "s4208": {
+        "title": "Monty Python and the Holy Grail",
+        "cosine": 0.16666666666666669,
+        "jaccard": 0.1
+      },
+      "s3421": {
+        "title": "Klaus",
+        "cosine": 0,
+        "jaccard": 0
+      },
+      "s3950": {
+        "title": "Marriage Story",
+        "cosine": 0,
+        "jaccard": 0
+      },
+      "s5907": {
+        "title": "Superbad",
+        "cosine": 0,
+        "jaccard": 0
+      },
+      "s6253": {
+        "title": "The Croods",
+        "cosine": 0,
+        "jaccard": 0
+      },
+      "s6501": {
+        "title": "The Intouchables",
+        "cosine": 0,
+        "jaccard": 0
+      },
+      "s6534": {
+        "title": "The King's Speech",
+        "cosine": 0,
+        "jaccard": 0
+      },
+      "s6603": {
+        "title": "The Little Prince",
+        "cosine": 0,
+        "jaccard": 0
+      },
+      "s6885": {
+        "title": "The Social Network",
+        "cosine": 0,
+        "jaccard": 0
+      },
+      "s6243": {
+        "title": "The Conjuring",
+        "cosine": -0.2958758547680685,
+        "jaccard": -0.375
+      }
+    },
+    "matrix_explanation": "Matrix shares 2 of 3 Inception genres and no Insidious genres. Its positive cosine numerator is 2 * 0.816496580927726; denominator 4 gives 0.408248290463863.",
+    "conjuring_explanation": "Conjuring shares only Thrillers with Inception (cosine 0.408248290463863, Jaccard 0.25), and both Horror Movies and Thrillers with Insidious (similarity 1). Cosine score (2 * 0.408248290463863 - 2) / 4 = -0.2958758547680685. Jaccard score (2 * 0.25 - 2) / 4 = -0.375.",
+    "cosine_ranking": [
+      {
+        "id": "s6649",
+        "score": 0.408248290463863,
+        "reason": "Shares genres with liked “Inception”.",
+        "title": "The Matrix"
+      },
+      {
+        "id": "s1788",
+        "score": 0.2041241452319315,
+        "reason": "Shares genres with liked “Inception”.",
+        "title": "Django Unchained"
+      },
+      {
+        "id": "s6730",
+        "score": 0.2041241452319315,
+        "reason": "Shares genres with liked “Inception”.",
+        "title": "The Other Guys"
+      },
+      {
+        "id": "s4208",
+        "score": 0.16666666666666669,
+        "reason": "Shares genres with liked “Inception”.",
+        "title": "Monty Python and the Holy Grail"
+      },
+      {
+        "id": "s3421",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "Klaus"
+      },
+      {
+        "id": "s3950",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "Marriage Story"
+      },
+      {
+        "id": "s5907",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "Superbad"
+      },
+      {
+        "id": "s6253",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "The Croods"
+      },
+      {
+        "id": "s6501",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "The Intouchables"
+      },
+      {
+        "id": "s6534",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "The King's Speech"
+      },
+      {
+        "id": "s6603",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "The Little Prince"
+      },
+      {
+        "id": "s6885",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "The Social Network"
+      },
+      {
+        "id": "s6243",
+        "score": -0.2958758547680685,
+        "reason": "Balances genre overlap with liked “Inception” and disliked “Insidious”.",
+        "title": "The Conjuring"
+      }
+    ],
+    "jaccard_ranking": [
+      {
+        "id": "s6649",
+        "score": 0.3333333333333333,
+        "reason": "Shares genres with liked “Inception”.",
+        "title": "The Matrix"
+      },
+      {
+        "id": "s1788",
+        "score": 0.125,
+        "reason": "Shares genres with liked “Inception”.",
+        "title": "Django Unchained"
+      },
+      {
+        "id": "s6730",
+        "score": 0.125,
+        "reason": "Shares genres with liked “Inception”.",
+        "title": "The Other Guys"
+      },
+      {
+        "id": "s4208",
+        "score": 0.1,
+        "reason": "Shares genres with liked “Inception”.",
+        "title": "Monty Python and the Holy Grail"
+      },
+      {
+        "id": "s3421",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "Klaus"
+      },
+      {
+        "id": "s3950",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "Marriage Story"
+      },
+      {
+        "id": "s5907",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "Superbad"
+      },
+      {
+        "id": "s6253",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "The Croods"
+      },
+      {
+        "id": "s6501",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "The Intouchables"
+      },
+      {
+        "id": "s6534",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "The King's Speech"
+      },
+      {
+        "id": "s6603",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "The Little Prince"
+      },
+      {
+        "id": "s6885",
+        "score": 0,
+        "reason": "No genre overlap with your non-neutral ratings.",
+        "title": "The Social Network"
+      },
+      {
+        "id": "s6243",
+        "score": -0.375,
+        "reason": "Balances genre overlap with liked “Inception” and disliked “Insidious”.",
+        "title": "The Conjuring"
+      }
+    ]
+  },
+  "clustering": {
+    "selected_algorithm": "Average-linkage",
+    "selected_k": 5,
+    "selected_silhouette": 0.47433099474307133,
+    "comparison_count": 8,
+    "k_values": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "comparisons": [
+      {
+        "algorithm": "K-means",
+        "k": 2,
+        "silhouette": 0.23203159895351916
+      },
+      {
+        "algorithm": "Average-linkage",
+        "k": 2,
+        "silhouette": 0.20619114730711513
+      },
+      {
+        "algorithm": "K-means",
+        "k": 3,
+        "silhouette": 0.32544663890640035
+      },
+      {
+        "algorithm": "Average-linkage",
+        "k": 3,
+        "silhouette": 0.32544663890640035
+      },
+      {
+        "algorithm": "K-means",
+        "k": 4,
+        "silhouette": 0.425691603808623
+      },
+      {
+        "algorithm": "Average-linkage",
+        "k": 4,
+        "silhouette": 0.4161223333508582
+      },
+      {
+        "algorithm": "K-means",
+        "k": 5,
+        "silhouette": 0.41843486150490683
+      },
+      {
+        "algorithm": "Average-linkage",
+        "k": 5,
+        "silhouette": 0.47433099474307133
+      }
+    ],
+    "groups": [
+      {
+        "id": 0,
+        "name": "Action & Adventure / Sci-Fi & Fantasy",
+        "keywords": [
+          "action & adventure",
+          "sci-fi & fantasy"
+        ],
+        "movieIds": [
+          "s2980",
+          "s6649"
+        ],
+        "movieTitles": [
+          "Inception",
+          "The Matrix"
+        ]
+      },
+      {
+        "id": 1,
+        "name": "Dramas / International Movies",
+        "keywords": [
+          "dramas",
+          "international movies"
+        ],
+        "movieIds": [
+          "s1788",
+          "s6885",
+          "s6534",
+          "s3950",
+          "s6501"
+        ],
+        "movieTitles": [
+          "Django Unchained",
+          "The Social Network",
+          "The King's Speech",
+          "Marriage Story",
+          "The Intouchables"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Comedies / Action & Adventure",
+        "keywords": [
+          "comedies",
+          "action & adventure"
+        ],
+        "movieIds": [
+          "s5907",
+          "s6730",
+          "s4208"
+        ],
+        "movieTitles": [
+          "Superbad",
+          "The Other Guys",
+          "Monty Python and the Holy Grail"
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Children & Family Movies / Comedies",
+        "keywords": [
+          "children & family movies",
+          "comedies"
+        ],
+        "movieIds": [
+          "s3421",
+          "s6603",
+          "s6253"
+        ],
+        "movieTitles": [
+          "Klaus",
+          "The Little Prince",
+          "The Croods"
+        ]
+      },
+      {
+        "id": 4,
+        "name": "Horror Movies / Thrillers",
+        "keywords": [
+          "horror movies",
+          "thrillers"
+        ],
+        "movieIds": [
+          "s6243",
+          "s3020"
+        ],
+        "movieTitles": [
+          "The Conjuring",
+          "Insidious"
+        ]
+      }
+    ],
+    "scope_note": "Best silhouette among eight tested configurations, not proof of a globally optimal number of clusters. Ratings do not enter clustering; changing a rating does not regroup movies.",
+    "silhouette_note": "A geometry score for separation/cohesion on normalized genre vectors. 0.4743 is not 47.43 percent recommendation accuracy; silhouette is not a probability."
+  },
+  "teaching_caveats": [
+    "Recommendation score ranges from -1 to 1. It is a signed genre preference score, not a probability, percentage confidence, predicted star rating or empirical accuracy.",
+    "Rated items are excluded even when their rating is neutral 3. A neutral rating adds no signed preference evidence; a profile containing only neutral ratings produces no rankings.",
+    "With one nonneutral rating, its magnitude cancels against the normalization denominator:4 and 5 have identical scores, and1 and 2 have identical scores.",
+    "An additional disjoint disliked movie can reduce positive score magnitude through the shared denominator without creating negative similarity.",
+    "Zero overlap means no genre evidence. With only dislikes, unrelated zero-score candidates rank above similar negative-score candidates; this does not establish that the participant likes those films.",
+    "Equal scores use catalog id as a deterministic tie break, not an extra quality signal.",
+    "After all 15 movies are rated, there are no unseen candidates. Use 10 ratings for the demo or expand the catalog.",
+    "Sample profiles are demonstration data and excluded from human evaluation. Genuine participant results remain pending until collected.",
+    "Silhouette evaluates grouping geometry only; no human recommendation accuracy should be claimed from it."
+  ],
+  "feasible_20_minute_plan": [
+    {
+      "minutes": "0-3",
+      "goal": "Explain input, genres, ratings and an unseen recommendation."
+    },
+    {
+      "minutes": "3-7",
+      "goal": "Calculate Inception/Matrix overlap:2 shared, cosine 0.8165, Jaccard 0.6667."
+    },
+    {
+      "minutes": "7-11",
+      "goal": "Explain rating - 3 weights and neutral-versus-unrated; change a live rating."
+    },
+    {
+      "minutes": "11-14",
+      "goal": "Work the two-rating Matrix calculation and explain why Conjuring moves down."
+    },
+    {
+      "minutes": "14-17",
+      "goal": "Explain clustering separately:2 methods, k from 2 to 5, best geometry score selects 5."
+    },
+    {
+      "minutes": "17-20",
+      "goal": "Rehearse short teacher questions and state samples/accuracy/catalog limitations."
+    }
+  ],
+  "optional_teacher_followups": [
+    "K-means centroid updates and initialization",
+    "Average-linkage mean pairwise distance",
+    "Silhouette (a, b) formula and singleton convention",
+    "Temporal holdout and training-only popularity baseline",
+    "Full 105-pair similarity matrix and exact runtime benchmarks"
+  ],
+  "presentation_advice": "Teach the main idea and one hand calculation first. Let the student explain changes on screen in their own words. Keep heavy derivations and benchmark detail optional; memorizing every number is not a realistic 20 minute goal."
+}

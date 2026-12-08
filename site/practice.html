@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A 20-minute interactive practice ladder for presenting Omar Zid's Movie Picker project."><title>20-minute Movie Picker practice</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iOCIgZmlsbD0iI2FhMTcyNyIvPjxwYXRoIGQ9Ik0yNSAxNnYzMmwyNi0xNnoiIGZpbGw9IndoaXRlIi8+PC9zdmc+" type="image/svg+xml"><style>
+:root{font:16px/1.6 Arial,Helvetica,sans-serif;color:#253044;background:#edf1f6;accent-color:#aa1727}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,.button{display:inline-block;border:1px solid #acb7c5;background:#fff;color:#203147;border-radius:6px;padding:10px 15px;cursor:pointer;text-decoration:none;line-height:1.35}button:hover,.button:hover{background:#e9eef5}button:disabled{opacity:.5;cursor:default}.primary{background:#aa1727;border-color:#aa1727;color:white;font-weight:700}.primary:hover{background:#861320}.quiet{background:transparent;border-color:transparent;text-decoration:underline;font-size:.9rem}.small{font-size:.875rem;color:#4f5c6e}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #155a9d;outline-offset:3px}input,select{border:1px solid #8290a1;border-radius:5px;padding:10px;background:white;max-width:100%;color:#253044}h1,h2,h3,p{margin:0 0 16px}h1{font-size:2rem;line-height:1.2;letter-spacing:-.4px}h2{font-size:1.16rem;line-height:1.4}h3{font-size:1rem}a{color:#174f8d}.topbar{background:#202b3b;color:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px #0001}.top-inner{max-width:1240px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:1rem;font-weight:700;color:white;text-decoration:none;letter-spacing:.5px}.brand span{font-weight:400;letter-spacing:0;padding-left:16px;color:#dde6f2}.clock{display:flex;align-items:center;gap:12px}.clock #timer{font:700 1.4rem/1.2 Arial,sans-serif;font-variant-numeric:tabular-nums}.clock button{padding:5px 10px;background:#35445a;color:white;border-color:#6c7d94;font-size:.875rem}.time-track{height:4px;background:#566377}#time-fill{height:100%;width:100%;background:#df7380}.shell{max-width:1240px;margin:auto;padding:32px 24px}.welcome,.finish{background:white;border:1px solid #d5deea;border-radius:12px;padding:44px;max-width:880px;margin:12px auto}.eyebrow{font-size:.84rem;text-transform:uppercase;letter-spacing:.8px;font-weight:700;color:#5a6677;margin-bottom:12px}.lead{font-size:1.15rem;max-width:720px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.welcome-example,.pocket-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0}.welcome-example div{padding:22px;border:1px solid #bbc9d8;border-radius:8px;background:#f1f5fa}.welcome-example b,.welcome-example span{display:block}.welcome-example b{font-size:1.15rem;margin-bottom:8px}.course{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px}.course aside{align-self:start;position:sticky;top:108px}#ladder{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:5px}#ladder button{width:100%;border:0;background:transparent;text-align:left;padding:9px 10px;font-size:.92rem;display:grid;grid-template-columns:24px 1fr;gap:5px;align-items:start}#ladder button.current{background:#202b3b;color:white}#ladder button .rung{border:1px solid #9cabbc;border-radius:50%;width:22px;height:22px;text-align:center;line-height:20px;font-size:.75rem;font-weight:bold}#ladder button.done .rung{background:#2b654f;color:white;border-color:#2b654f}#ladder button small{display:block;font-size:.75rem;opacity:.85}main{background:white;border:1px solid #d5deea;border-radius:12px;padding:30px;min-width:0}.lesson-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #d9e1eb;margin-bottom:22px}.lesson-heading h1{font-size:1.65rem}.anchor{border:1px solid #b8cadd;border-radius:40px;padding:6px 12px;color:#254c75;background:#f0f5fa;font-size:.875rem;font-weight:bold;white-space:nowrap;align-self:start}.two-column{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px}.two-column .learn-visual{margin:0!important;padding:10px!important}.two-column .learn-visual svg{max-width:370px!important}.two-column .learn-visual figcaption{font-size:.875rem!important;line-height:1.5!important}.idea{font-size:1.03rem}.activity{padding:18px;border:1px solid #c6d5e5;border-radius:8px;background:#f5f8fc;margin:18px 0}.activity h2{margin-bottom:10px}.activity p:last-child{margin-bottom:0}.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.chip{font-size:.9rem;padding:8px 11px}.chip[aria-pressed=true]{background:#244d77;color:white;border-color:#244d77}.classify{display:grid;gap:10px}.classify label{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border:1px solid #c7d2df;padding:10px;border-radius:5px}.classify label b{max-width:45%;font-size:.93rem}.classify select{width:54%;font-size:.88rem}.feedback{min-height:26px;margin:12px 0 0;font-size:.96rem}.feedback.good{color:#1f5f42}.feedback.try{color:#853323}.choices{display:grid;gap:8px}.choices button{text-align:left;padding:13px 15px}.choices button.chosen{border:2px solid #aa1727;padding:12px 14px}.choices button.correct{border-color:#2b654f;background:#eef7f1}#checkpoint{margin-top:24px;padding-top:22px;border-top:1px solid #d9e1eb}.speak{margin:26px 0 20px;padding:20px;border-radius:8px;background:#edf3fa;border-left:4px solid #426b98}.speak h2{font-size:1.08rem}.speak p{font-size:.94rem}.speak .actions{margin:14px 0}.speak #model-sentence{padding-top:12px;border-top:1px solid #c2d0e0;margin:0;font-size:1.02rem}.lesson-footer{display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:1px solid #d9e1eb;padding-top:20px}#next-hint{margin:10px 0 0}.mini-table{width:100%;border-collapse:collapse;font-size:.9rem}.mini-table th,.mini-table td{text-align:center;border:1px solid #becddd;padding:8px}.mini-table th:first-child,.mini-table td:first-child{text-align:left}.mini-table th{background:#e8eff7}.mini-table .present{background:#dcece3;font-weight:bold}.bars{display:grid;gap:6px;margin:16px 0}.bar-choice{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;font-size:.85rem;padding:8px 10px;text-align:left}.bar-track{height:14px;background:#dfe6ef;border-radius:2px}.bar-value{height:100%;background:#6e8aa9;border-radius:2px}.bar-choice[aria-pressed=true]{border:2px solid #2b654f;background:#eff7f0;padding:7px 9px}.bar-choice[aria-pressed=true] .bar-value{background:#2b654f}.formula-box{background:white;border:1px solid #c6d5e5;padding:16px;margin:14px 0;border-radius:6px}.formula-box output{display:block;font-size:1.7rem;font-weight:bold;font-variant-numeric:tabular-nums}.formula-box .negative{color:#943a2d}.formula-box .positive{color:#216247}code{font:inherit;font-family:Consolas,monospace;font-size:.9em;background:#e8eef5;padding:2px 4px;overflow-wrap:anywhere}details{margin:16px 0;border:1px solid #cbd6e3;border-radius:6px;padding:12px 15px}summary{cursor:pointer;font-weight:bold}details[open] summary{margin-bottom:12px}.checklist{display:grid;gap:12px;margin:18px 0}.checklist label{display:flex;gap:10px;align-items:start}.checklist input{margin-top:6px;width:18px;height:18px;flex-shrink:0}.code-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.code-tabs button{font-size:.87rem;padding:8px}.rehearsal-cues{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.rehearsal-cues span,.finish-cues b{padding:8px 12px;background:#eaf0f8;border:1px solid #c8d5e5;border-radius:5px;font-size:.9rem}.drill-card{border:1px solid #b8cadd;padding:22px;border-radius:8px;margin:20px 0}.drill-card h2{font-size:1.3rem}.drill-count{font-size:.875rem;color:#566578}.drill-card .model{background:#eff4fa;padding:14px;border-radius:6px}.drill-card .actions{margin-bottom:0}.finish-cues{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}#weak-list button{margin:0 8px 8px 0}footer{text-align:center;padding:30px 0;color:#526174}footer p{font-size:.8rem;margin:10px 0 0}dialog{border:1px solid #bac8d9;border-radius:12px;max-width:min(1000px,94vw);max-height:92vh;padding:28px;color:#253044}dialog::backdrop{background:#18293caa}.dialog-actions{display:flex;justify-content:space-between;gap:10px;position:sticky;top:-28px;background:white;padding:10px 0 20px;z-index:2}.pocket-pitch{font-size:1.1rem;border-left:4px solid #426b98;padding-left:18px}.pocket-grid{gap:20px;margin:20px 0}.pocket-grid section{border:1px solid #ccd7e4;padding:16px;border-radius:6px}.pocket-grid h2{margin-bottom:8px}.pocket-grid p{margin:0;font-size:.94rem}.question-bank{border-top:1px solid #bac8d9;margin-top:30px;padding-top:24px}#question-bank p{font-size:.95rem}#question-bank details p:last-child{margin:0}.print-note{font-size:.875rem}.inline-check{margin:14px 0;font-size:.9rem}#finish{scroll-margin-top:110px}[hidden]{display:none!important}@media(max-width:1050px){.course{grid-template-columns:160px minmax(0,1fr);gap:16px}main{padding:24px}.two-column{grid-template-columns:1fr}.two-column .learn-visual svg{max-width:320px!important}.two-column .learn-visual{max-width:550px;margin:0 auto 15px!important}.anchor{display:none}}@media(max-width:700px){.shell{padding:18px 14px}.top-inner{padding:12px 15px}.brand span{display:none}.course{display:block}.course aside{position:static}.course aside>.eyebrow,.course aside>.small,.course aside>.open-pocket{display:none}#ladder{display:flex;gap:4px;overflow:auto;padding-bottom:7px;margin-bottom:12px}#ladder button{display:block;min-width:40px;text-align:center;padding:7px}#ladder button .rung{display:block;margin:auto}#ladder .label{display:none}main{padding:20px 16px}.lesson-heading h1{font-size:1.5rem}.welcome,.finish{padding:25px 20px}.welcome h1{font-size:1.8rem}.welcome-example,.pocket-grid{grid-template-columns:1fr}.welcome-example{margin:20px 0;gap:10px}.welcome-example div{padding:15px}.lesson-footer{flex-wrap:wrap}.lesson-footer #hint{order:3;flex:1 0 100%;text-align:left;padding-left:0}.lesson-footer #next{margin-left:auto}.bar-choice{grid-template-columns:114px 1fr 45px;gap:6px;font-size:.8rem}.classify label{display:block}.classify label b{display:block;max-width:100%;margin-bottom:7px}.classify select{width:100%}.code-tabs{grid-template-columns:1fr}.speak{padding:16px}.top-inner .clock{gap:8px}.clock #timer{font-size:1.2rem}dialog{padding:18px}.dialog-actions{top:-18px}.pocket-pitch{font-size:1rem}}@media(prefers-reduced-motion:no-preference){.bar-value{transition:width .25s ease}.time-track #time-fill{transition:width 1s linear}}@media print{body{background:white;font:11pt/1.4 Arial,sans-serif}.topbar,.shell,.dialog-actions,.question-bank,#reset-dialog{display:none!important}#pocket-dialog{display:block!important;position:static;max-width:none;max-height:none;width:100%;border:0;padding:0;margin:0}#pocket-dialog::backdrop{display:none}.pocket-grid{grid-template-columns:1fr 1fr;gap:10px}.pocket-grid section{padding:10px;break-inside:avoid}h1{font-size:20pt}h2{font-size:12pt}.pocket-grid p{font-size:10pt}#pocket-content>ol{font-size:10pt}.pocket-pitch{font-size:11pt}#pocket-content{max-width:100%}}
+
+</style></head>
+<body>
+<header class="topbar"><div class="top-inner"><a href="https://tsarumar.github.io/movie/" target="_blank" rel="noopener" class="brand">MOVIE PICKER <span>presentation practice</span></a><div class="clock"><span id="timer" aria-label="Time remaining">20:00</span><button id="pause" hidden>Pause</button></div></div><div class="time-track"><div id="time-fill"></div></div></header>
+<div class="shell">
+<section id="welcome" class="welcome">
+ <p class="eyebrow">Start here. You do not need to know the subject yet.</p><h1>Understand it. Try it.<br>Explain it in your own words.</h1>
+ <p class="lead">Ten small steps in a 20-minute route. Each step gives you one picture, a tiny task, and something to say aloud.</p>
+ <div class="welcome-example"><div><b>Group films</b><span>Which films have similar genres?</span></div><div><b>Recommend films</b><span>Which unseen films fit this person?</span></div></div>
+ <p>Keep this distinction in mind. You will build the rest around it.</p>
+ <div class="actions"><button id="start" class="primary">Start my 20 minutes</button><button class="open-pocket">Open the pocket sheet</button></div>
+ <p class="small">This prepares the main explanation and likely follow-ups. No short guide can guarantee every question a teacher might ask. The timer gives you a stopping point, not a grade.</p>
+</section>
+<div id="course" class="course" hidden>
+ <aside aria-label="Learning ladder"><p class="eyebrow">Your small ladder</p><ol id="ladder"></ol><p id="progress-label" class="small"></p><button class="open-pocket">Pocket sheet</button></aside>
+ <main id="lesson" tabindex="-1"><div class="lesson-heading"><div><p id="step-meta" class="eyebrow"></p><h1 id="step-title"></h1></div><span id="anchor" class="anchor"></span></div>
+ <div id="lesson-body"></div>
+ <div id="checkpoint"><h2 id="question"></h2><div id="choices" class="choices"></div><p id="quiz-feedback" class="feedback" role="status" aria-live="polite"></p></div>
+ <section id="speak" class="speak"><p class="eyebrow">Now use your voice</p><h2>Look away. Explain this idea in one sentence.</h2><p>No typing or recording. Say it in the words you would actually use.</p><div class="actions"><button id="compare">I said it. Let me compare.</button><button id="listen" hidden>Hear the short explanation</button></div><p id="model-sentence" hidden></p></section>
+ <div class="lesson-footer"><button id="back">Back</button><button id="hint" class="quiet">I’m stuck. Show me and keep moving.</button><button id="next" class="primary" disabled>Next small step</button></div><p id="next-hint" class="small"></p>
+ </main>
+</div>
+<section id="finish" class="finish" hidden><p id="finish-eyebrow" class="eyebrow"></p><h1>Your practice stopping point</h1><p id="finish-summary" class="lead"></p><div class="finish-cues"><b>Data</b><b>Groups</b><b>Personal suggestions</b><b>Evidence and limits</b></div><h2>Your useful next step</h2><div id="weak-list"></div><div class="actions"><button class="open-pocket primary">Keep the pocket sheet beside you</button><a class="button" href="https://tsarumar.github.io/movie/#project" target="_blank" rel="noopener">Open the actual project</a><button id="continue-untimed">Revisit a step without the timer</button></div><p class="small">Being able to repeat an answer is not the same as understanding it. Be ready to point to a feature, change an input, and explain what happened. Sample ratings remain examples; real friend collection is still pending.</p></section>
+<footer><button class="open-pocket">Likely teacher questions & pocket sheet</button><button id="restart" class="quiet">Start a fresh practice session</button><p>Practice progress stays in this browser, separately from your film ratings. Nothing here records your voice.</p><p id="save-warning" hidden>Progress saving is blocked. The lesson still works; keep your pocket sheet.</p></footer>
+<noscript><p>This guide needs JavaScript for its small exercises. Enable JavaScript, or open the project PDF and simple instructions.</p></noscript>
+</div>
+<dialog id="pocket-dialog"><div class="dialog-actions"><button id="close-pocket">Back to practice</button><button id="print-pocket">Print pocket sheet</button></div><article id="pocket-content">
+ <p class="eyebrow">Omar Zid · Movie Picker · Keep this beside you</p><h1>The pocket sheet</h1><p class="pocket-pitch">“My app groups similar films for browsing and recommends unseen films from one person’s ratings. Both parts compare genres. I compared methods, tested the code, and kept examples separate from real responses.”</p>
+ <div class="pocket-grid"><section><h2>The numbers</h2><p><b>15</b> selected films · <b>10</b> genre features.<br>Historical source: <b>7,787</b> listings, <b>5,377</b> movies.<br><b>5</b> average-linkage groups; silhouette <b>0.4743</b>.<br><b>150</b> example ratings; <b>0</b> genuine responses in the distributed evaluation.</p></section><section><h2>The three distinctions</h2><p><b>Clustering:</b> groups films for the Group filter.<br><b>Recommendation:</b> ranks unseen films for one person; it does not use cluster labels.<br><b>Silhouette:</b> group separation, not human accuracy.</p></section><section><h2>The calculation</h2><p>Similarity = genre overlap, adjusted for size.<br>Inception–Matrix: cosine <b>0.8165</b>, Jaccard <b>0.6667</b>.<br>Weight = <b>rating − 3</b>: 5 gives +2; 3 gives 0; 1 gives −2.<br>Score = weighted similarities / sum of absolute weights. Exclude already-rated films.</p></section><section><h2>The files and the limit</h2><p><b>catalog.js</b> = film data.<br><b>engine.js</b> = calculations.<br><b>app.js</b> = controls and saved profiles.<br>Ratings stay in this browser; JSON moves profiles, CSV gives rows.<br>Genre-only, small catalogue; human accuracy is not established.</p></section></div>
+ <p><b>Tiny dictionary:</b> genre = film type · feature = comparable detail · vector = list of numbers · k = number of groups · rank = order the candidates.</p>
+ <h2>A two-minute demonstration</h2><ol><li>Show a film, its description and genres. Search, then clear the search.</li><li>Choose a Group filter. Explain grouping by genre.</li><li>In Collect ratings, open Example ratings and Try sample data. Keep the sample label.</li><li>Open For you. Show an unseen film, its match score and reason. Change a rating or comparison method.</li><li>Open Project & steps. Show the method comparison and one limitation.</li></ol>
+ <p><b>If you get stuck:</b> “I can explain the part I implemented: it uses genres only. I would need to check that further point rather than guess.”</p>
+ </article><section class="question-bank"><h2>Likely teacher questions</h2><p>Optional reference after the timed route. Open one question at a time.</p><div id="question-bank"></div></section></dialog>
+<dialog id="reset-dialog"><form method="dialog"><h2>Start the practice again?</h2><p>This resets only this learning guide. Your film ratings stay as they are.</p><div class="actions"><button value="cancel" formnovalidate>Keep my progress</button><button value="reset" class="primary">Start fresh</button></div></form></dialog>
+<script>
+/* Real metadata selected from the historical Kaggle source snapshot.
+   No friend ratings are included. See ../data/source.json for provenance. */
+window.MOVIES = [
+  {
+    "id": "s2980",
+    "title": "Inception",
+    "genres": [
+      "Action & Adventure",
+      "Sci-Fi & Fantasy",
+      "Thrillers"
+    ],
+    "description": "In this mind-bending sci-fi thriller, a man runs an espionage business built around entering the subconscious of his targets to mold their thoughts.",
+    "year": 2010,
+    "duration": "148 min",
+    "certificate": "PG-13",
+    "director": "Christopher Nolan",
+    "image": "images/s2980.svg"
+  },
+  {
+    "id": "s6649",
+    "title": "The Matrix",
+    "genres": [
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "description": "A computer hacker learns that what most people perceive as reality is actually a simulation created by machines, and joins a rebellion to break free.",
+    "year": 1999,
+    "duration": "136 min",
+    "certificate": "R",
+    "director": "Lilly Wachowski, Lana Wachowski",
+    "image": "images/s6649.svg"
+  },
+  {
+    "id": "s1788",
+    "title": "Django Unchained",
+    "genres": [
+      "Action & Adventure",
+      "Dramas"
+    ],
+    "description": "Accompanied by a German bounty hunter, a freed slave named Django travels across America to free his wife from a sadistic plantation owner.",
+    "year": 2012,
+    "duration": "165 min",
+    "certificate": "R",
+    "director": "Quentin Tarantino",
+    "image": "images/s1788.svg"
+  },
+  {
+    "id": "s6885",
+    "title": "The Social Network",
+    "genres": [
+      "Dramas"
+    ],
+    "description": "Director David Fincher's biographical drama chronicles the meteoric rise of Facebook CEO Mark Zuckerberg from Harvard sophomore to Internet superstar.",
+    "year": 2010,
+    "duration": "121 min",
+    "certificate": "PG-13",
+    "director": "David Fincher",
+    "image": "images/s6885.svg"
+  },
+  {
+    "id": "s6534",
+    "title": "The King's Speech",
+    "genres": [
+      "Dramas",
+      "International Movies"
+    ],
+    "description": "In this biographical drama, Britain's King George VI struggles with an embarrassing stutter until he seeks help from speech therapist Lionel Logue.",
+    "year": 2010,
+    "duration": "118 min",
+    "certificate": "R",
+    "director": "Tom Hooper",
+    "image": "images/s6534.svg"
+  },
+  {
+    "id": "s3950",
+    "title": "Marriage Story",
+    "genres": [
+      "Dramas"
+    ],
+    "description": "Academy Award-nominated filmmaker Noah Baumbach directs this incisive and compassionate look at a marriage coming apart and a family staying together.",
+    "year": 2019,
+    "duration": "137 min",
+    "certificate": "R",
+    "director": "Noah Baumbach",
+    "image": "images/s3950.svg"
+  },
+  {
+    "id": "s6501",
+    "title": "The Intouchables",
+    "genres": [
+      "Comedies",
+      "Dramas",
+      "International Movies"
+    ],
+    "description": "In need of a caregiver, a wealthy aristocrat with quadriplegia hires the last person anyone expects: an ex-con with no experience. Based on a true story.",
+    "year": 2011,
+    "duration": "112 min",
+    "certificate": "R",
+    "director": "Olivier Nakache, Éric Toledano",
+    "image": "images/s6501.svg"
+  },
+  {
+    "id": "s5907",
+    "title": "Superbad",
+    "genres": [
+      "Comedies",
+      "Cult Movies"
+    ],
+    "description": "Hoping to have sex before college, high school seniors Seth and Evan try to score booze for a huge party, leading to a series of wild misadventures.",
+    "year": 2007,
+    "duration": "113 min",
+    "certificate": "R",
+    "director": "Greg Mottola",
+    "image": "images/s5907.svg"
+  },
+  {
+    "id": "s6730",
+    "title": "The Other Guys",
+    "genres": [
+      "Action & Adventure",
+      "Comedies"
+    ],
+    "description": "New York cops Allen and Terry toil in obscurity as lowly desk jockeys until a big break finally gives them a chance to tackle real police work.",
+    "year": 2010,
+    "duration": "108 min",
+    "certificate": "PG-13",
+    "director": "Adam McKay",
+    "image": "images/s6730.svg"
+  },
+  {
+    "id": "s4208",
+    "title": "Monty Python and the Holy Grail",
+    "genres": [
+      "Action & Adventure",
+      "Classic Movies",
+      "Comedies"
+    ],
+    "description": "The Monty Python comedy clan skewers King Arthur and his Knights of the Round Table as they quest far and wide for the Holy Grail.",
+    "year": 1975,
+    "duration": "92 min",
+    "certificate": "PG",
+    "director": "Terry Gilliam, Terry Jones",
+    "image": "images/s4208.svg"
+  },
+  {
+    "id": "s3421",
+    "title": "Klaus",
+    "genres": [
+      "Children & Family Movies",
+      "Comedies"
+    ],
+    "description": "A selfish postman and a reclusive toymaker form an unlikely friendship, delivering joy to a cold, dark town that desperately needs it.",
+    "year": 2019,
+    "duration": "98 min",
+    "certificate": "PG",
+    "director": "Sergio Pablos",
+    "image": "images/s3421.svg"
+  },
+  {
+    "id": "s6603",
+    "title": "The Little Prince",
+    "genres": [
+      "Children & Family Movies"
+    ],
+    "description": "When an overscheduled girl befriends an eccentric aviator, he regales her with tales about the adventures of an unusual boy who lives on an asteroid.",
+    "year": 2015,
+    "duration": "107 min",
+    "certificate": "PG",
+    "director": "Mark Osborne",
+    "image": "images/s6603.svg"
+  },
+  {
+    "id": "s6253",
+    "title": "The Croods",
+    "genres": [
+      "Children & Family Movies",
+      "Comedies"
+    ],
+    "description": "When an earthquake obliterates their cave, an unworldly prehistoric family is forced to journey through unfamiliar terrain in search of a new home.",
+    "year": 2013,
+    "duration": "99 min",
+    "certificate": "PG",
+    "director": "Kirk De Micco, Chris Sanders",
+    "image": "images/s6253.svg"
+  },
+  {
+    "id": "s6243",
+    "title": "The Conjuring",
+    "genres": [
+      "Horror Movies",
+      "Thrillers"
+    ],
+    "description": "Based on true events, this spine-chiller tells the story of a New England family who begins having encounters with spirits in their farmhouse.",
+    "year": 2013,
+    "duration": "112 min",
+    "certificate": "R",
+    "director": "James Wan",
+    "image": "images/s6243.svg"
+  },
+  {
+    "id": "s3020",
+    "title": "Insidious",
+    "genres": [
+      "Horror Movies",
+      "Thrillers"
+    ],
+    "description": "Hoping to leave their haunted house behind, a suburban family moves to a new place, only to learn the home wasn't haunted... but their eldest son is.",
+    "year": 2010,
+    "duration": "103 min",
+    "certificate": "PG-13",
+    "director": "James Wan",
+    "image": "images/s3020.svg"
+  }
+];
+
+</script><script>
+/* MovieEngine: deterministic genre-based clustering and recommendation.
+ * No user ratings enter clustering. Scores are preferences, not star forecasts.
+ */
+(function (root, factory) {
+  'use strict';
+  const engine = factory();
+  if (typeof module === 'object' && module.exports) module.exports = engine;
+  else root.MovieEngine = engine;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const EPS = 1e-10;
+  const clock = () => typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const sum = values => values.reduce((total, value) => total + value, 0);
+  const compareText = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+  const canonicalGenres = movie => [...new Set(movie.genres
+    .filter(value => typeof value === 'string')
+    .map(value => value.trim().toLowerCase()).filter(Boolean))].sort(compareText);
+
+  function validateMovies(movies) {
+    if (!Array.isArray(movies)) throw new TypeError('Movies must be an array.');
+    const ids = new Set();
+    movies.forEach(movie => {
+      if (!movie || !['string', 'number'].includes(typeof movie.id) ||
+          String(movie.id).trim() === '' ||
+          typeof movie.id === 'number' && !Number.isFinite(movie.id) ||
+          !Array.isArray(movie.genres)) {
+        throw new TypeError('Each movie needs a unique id and a genres array.');
+      }
+      const key = String(movie.id);
+      if (ids.has(key)) throw new TypeError('Movie ids must be unique.');
+      ids.add(key);
+    });
+  }
+
+  function features(movies) {
+    validateMovies(movies);
+    const genres = movies.map(canonicalGenres);
+    const names = [...new Set(genres.flat())].sort(compareText);
+    const vectors = genres.map(items => {
+      const present = new Set(items);
+      const norm = Math.sqrt(present.size) || 1;
+      return names.map(name => present.has(name) ? 1 / norm : 0);
+    });
+    return { vectors, names };
+  }
+
+  function cosine(a, b) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return 0;
+    if (!a.every(Number.isFinite) || !b.every(Number.isFinite)) return 0;
+    const denominator = Math.sqrt(sum(a.map(value => value * value)) *
+      sum(b.map(value => value * value)));
+    return denominator ? Math.max(-1, Math.min(1,
+      sum(a.map((value, i) => value * b[i])) / denominator)) : 0;
+  }
+
+  function jaccard(a, b) {
+    if (!Array.isArray(a) || !Array.isArray(b)) return 0;
+    // Genre arrays are sets; numeric arrays are binary-presence vectors.
+    const toSet = values => values.every(value => typeof value === 'number')
+      ? new Set(values.map((value, i) => value > 0 ? i : null).filter(i => i !== null))
+      : new Set(values.filter(value => typeof value === 'string')
+        .map(value => value.trim().toLowerCase()).filter(Boolean));
+    const left = toSet(a), right = toSet(b);
+    const union = new Set([...left, ...right]).size;
+    return union ? [...left].filter(value => right.has(value)).length / union : 0;
+  }
+
+  const distanceSquared = (a, b) => sum(a.map((value, i) => (value - b[i]) ** 2));
+  const distances = vectors => vectors.map(a => vectors.map(b => Math.sqrt(distanceSquared(a, b))));
+
+  function silhouette(vectors, labels) {
+    if (!Array.isArray(vectors) || !Array.isArray(labels) || vectors.length !== labels.length) {
+      throw new TypeError('Vectors and labels need equal lengths.');
+    }
+    const groups = new Map();
+    labels.forEach((label, i) => {
+      if (!groups.has(label)) groups.set(label, []);
+      groups.get(label).push(i);
+    });
+    if (groups.size < 2 || groups.size >= vectors.length) return 0;
+    const matrix = distances(vectors);
+    const scores = vectors.map((_, i) => {
+      const own = groups.get(labels[i]);
+      if (own.length === 1) return 0; // Standard singleton convention.
+      const a = sum(own.filter(j => j !== i).map(j => matrix[i][j])) / (own.length - 1);
+      const b = Math.min(...[...groups.entries()].filter(([label]) => label !== labels[i])
+        .map(([, members]) => sum(members.map(j => matrix[i][j])) / members.length));
+      return Math.max(a, b) > EPS ? (b - a) / Math.max(a, b) : 0;
+    });
+    return sum(scores) / scores.length;
+  }
+
+  function normalizeLabels(labels) {
+    const mapping = new Map();
+    return labels.map(label => {
+      if (!mapping.has(label)) mapping.set(label, mapping.size);
+      return mapping.get(label);
+    });
+  }
+
+  function randomGenerator(seed) {
+    let state = seed >>> 0;
+    return () => {
+      state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+      return state / 4294967296;
+    };
+  }
+
+  function initialCenters(vectors, k, seed) {
+    const random = randomGenerator(seed);
+    const centers = [vectors[Math.floor(random() * vectors.length)].slice()];
+    while (centers.length < k) {
+      const weights = vectors.map(vector => Math.min(...centers.map(center => distanceSquared(vector, center))));
+      const total = sum(weights);
+      let choice = 0, target = random() * total;
+      for (let i = 0; i < weights.length; i++) {
+        target -= weights[i];
+        if (target < 0) { choice = i; break; }
+      }
+      centers.push(vectors[choice].slice());
+    }
+    return centers;
+  }
+
+  function kmeansRun(vectors, k, seed) {
+    let centers = initialCenters(vectors, k, seed), labels = [];
+    for (let iteration = 0; iteration < 100; iteration++) {
+      const next = vectors.map(vector => {
+        const values = centers.map(center => distanceSquared(vector, center));
+        return values.indexOf(Math.min(...values));
+      });
+      // Reassign a farthest non-singleton member if a cluster becomes empty.
+      for (let group = 0; group < k; group++) {
+        if (next.includes(group)) continue;
+        const counts = Array.from({ length: k }, (_, id) => next.filter(label => label === id).length);
+        const candidates = vectors.map((vector, i) => ({ i, error: distanceSquared(vector, centers[next[i]]) }))
+          .filter(item => counts[next[item.i]] > 1).sort((a, b) => b.error - a.error || a.i - b.i);
+        next[candidates[0].i] = group;
+      }
+      const unchanged = labels.length && next.every((label, i) => label === labels[i]);
+      labels = next;
+      centers = Array.from({ length: k }, (_, group) => {
+        const members = vectors.filter((_, i) => labels[i] === group);
+        return vectors[0].map((_, column) => sum(members.map(vector => vector[column])) / members.length);
+      });
+      if (unchanged) break;
+    }
+    return { labels: normalizeLabels(labels), inertia: sum(vectors.map((v, i) => distanceSquared(v, centers[labels[i]]))) };
+  }
+
+  function kmeans(vectors, k) {
+    let best;
+    for (let start = 0; start < 12; start++) {
+      const result = kmeansRun(vectors, k, 313 + start * 97 + k * 31);
+      if (!best || result.inertia < best.inertia - EPS ||
+          Math.abs(result.inertia - best.inertia) <= EPS &&
+          compareText(result.labels.join(','), best.labels.join(',')) < 0) best = result;
+    }
+    return best.labels;
+  }
+
+  function agglomerative(vectors, k) {
+    const matrix = distances(vectors);
+    let groups = vectors.map((_, i) => [i]);
+    while (groups.length > k) {
+      let best = Infinity, first = 0, second = 1;
+      for (let i = 0; i < groups.length; i++) {
+        for (let j = i + 1; j < groups.length; j++) {
+          const value = sum(groups[i].map(a => sum(groups[j].map(b => matrix[a][b])))) /
+            (groups[i].length * groups[j].length);
+          if (value < best - EPS) { best = value; first = i; second = j; }
+        }
+      }
+      groups[first] = [...groups[first], ...groups[second]].sort((a, b) => a - b);
+      groups.splice(second, 1);
+    }
+    const labels = Array(vectors.length);
+    groups.forEach((members, id) => members.forEach(i => { labels[i] = id; }));
+    return normalizeLabels(labels);
+  }
+
+  function describeGroups(movies, labels) {
+    return [...new Set(labels)].map(id => {
+      const members = movies.filter((_, i) => labels[i] === id), counts = new Map();
+      members.forEach(movie => canonicalGenres(movie).forEach(genre => counts.set(genre, (counts.get(genre) || 0) + 1)));
+      const keywords = [...counts].sort((a, b) => b[1] - a[1] || compareText(a[0], b[0])).slice(0, 2).map(([name]) => name);
+      const titleCase = text => text.replace(/\b[a-z]/g, char => char.toUpperCase());
+      return { id, name: keywords.length ? keywords.map(titleCase).join(' / ') : 'Unspecified genres',
+        keywords, movieIds: members.map(movie => movie.id) };
+    });
+  }
+
+  function cluster(movies) {
+    const { vectors, names } = features(movies);
+    const distinct = new Set(vectors.map(vector => JSON.stringify(vector))).size;
+    const maxK = Math.min(5, movies.length - 1, distinct), comparisons = [], candidates = [];
+    for (let k = 2; k <= maxK; k++) {
+      for (const [algorithm, run] of [['K-means', kmeans], ['Average-linkage', agglomerative]]) {
+        const start = clock(), labels = run(vectors, k), score = silhouette(vectors, labels);
+        const result = { algorithm, k, silhouette: score, milliseconds: Math.max(0, clock() - start) };
+        comparisons.push(result); candidates.push({ ...result, labels });
+      }
+    }
+    // Timing is reported, but not a tie-break: wall-clock jitter must not change groups.
+    candidates.sort((a, b) => Math.abs(a.silhouette - b.silhouette) > EPS
+      ? b.silhouette - a.silhouette : a.k - b.k ||
+        (a.algorithm === b.algorithm ? 0 : a.algorithm === 'K-means' ? -1 : 1));
+    const best = candidates[0] || { labels: movies.map(() => 0), algorithm: 'Single group',
+      k: movies.length ? 1 : 0, silhouette: 0 };
+    return { labels: best.labels, groups: describeGroups(movies, best.labels),
+      algorithm: best.algorithm, k: best.k, silhouette: best.silhouette, comparisons,
+      features: vectors, featureNames: names };
+  }
+
+  function recommend(movies, ratings, method = 'cosine') {
+    const { vectors } = features(movies);
+    if (!['cosine', 'jaccard'].includes(method)) throw new TypeError('Method must be cosine or jaccard.');
+    const values = ratings && typeof ratings === 'object' && !Array.isArray(ratings) ? ratings : {};
+    const seen = new Set(), preferences = [];
+    movies.forEach((movie, i) => {
+      if (!Object.prototype.hasOwnProperty.call(values, String(movie.id))) return;
+      const rating = values[movie.id];
+      if (typeof rating !== 'number' || !Number.isFinite(rating) || rating < 1 || rating > 5) return;
+      seen.add(i);
+      if (rating !== 3) preferences.push({ i, weight: rating - 3 });
+    });
+    if (!preferences.length) return [];
+    const denominator = sum(preferences.map(item => Math.abs(item.weight)));
+    const similarity = method === 'cosine' ? cosine : jaccard;
+    return movies.map((movie, i) => {
+      if (seen.has(i)) return null;
+      const contributions = preferences.map(item => ({ ...item,
+        value: item.weight * similarity(vectors[i], vectors[item.i]) }));
+      const score = Math.max(-1, Math.min(1, sum(contributions.map(item => item.value)) / denominator));
+      const positive = contributions.filter(item => item.value > EPS).sort((a, b) => b.value - a.value || a.i - b.i)[0];
+      const negative = contributions.filter(item => item.value < -EPS).sort((a, b) => a.value - b.value || a.i - b.i)[0];
+      const title = index => typeof movies[index].title === 'string' ? movies[index].title : String(movies[index].id);
+      let reason = 'No genre overlap with your non-neutral ratings.';
+      if (positive && negative) reason = `Balances genre overlap with liked “${title(positive.i)}” and disliked “${title(negative.i)}”.`;
+      else if (positive) reason = `Shares genres with liked “${title(positive.i)}”.`;
+      else if (negative) reason = `Shares genres with disliked “${title(negative.i)}”; ranked lower.`;
+      return { id: movie.id, score, reason };
+    }).filter(Boolean).sort((a, b) => b.score - a.score || compareText(String(a.id), String(b.id)));
+  }
+
+  return Object.freeze({ features, cosine, jaccard, silhouette, cluster, recommend });
+});
+
+</script><script>
+/* Ten small steps. Suggested learning time totals exactly twenty minutes. */
+window.LEARN_STEPS = [
+  {id:'purpose',title:'What did you build?',minutes:1,word:'Suggest',visual:'pipeline',
+   idea:'Movie Picker helps a person choose a film. Here, “unseen” means not yet rated in this profile. It has two separate jobs: group similar films for browsing, and suggest films for one person.',
+   say:'It is a small movie picker. You rate films you know, and it suggests films you have not rated.',
+   question:'What is the app’s main purpose?',options:[
+    {text:'Suggest an unseen film using a person’s ratings',correct:true,feedback:'Yes. It helps someone choose. It does not stream the film.'},
+    {text:'Play Netflix films',feedback:'There is no video player or streaming service. It is a catalogue and recommendation tool.'},
+    {text:'Give every person the same best film',feedback:'The suggestions use the selected person’s ratings, so people can receive different orders.'}]
+  },
+  {id:'data',title:'Separate facts from opinions',minutes:1,word:'Data',visual:null,
+   idea:'A film record is a row of facts. A personal rating is someone’s answer. An age certificate such as TV-MA is not a score out of five. Example ratings are a third, separate thing.',
+   say:'I selected 15 real film records from a historical Netflix dataset. The 1–5 preference answers are separate from film metadata.',
+   question:'The 150 generated example ratings prove…',options:[
+    {text:'The demonstration can exercise the software',correct:true,feedback:'Correct. Examples help test the controls; they cannot establish what real people like.'},
+    {text:'Fifteen friends actually answered',feedback:'Names and generated numbers do not turn examples into real responses.'},
+    {text:'The recommender is accurate for humans',feedback:'Human recommendation quality needs genuine observations and a separate evaluation.'}]
+  },
+  {id:'features',title:'Turn genres into comparable labels',minutes:2,word:'Features',visual:'features',
+   idea:'A genre is a film type, such as comedy. A feature is a detail the calculation can compare. Here, each genre is a feature: present = 1, absent = 0. There are ten genre features in the full catalogue. The calculation uses genres only.',
+   say:'I represent each film by its genres. A description or poster is shown on screen, but it does not enter the calculation.',
+   question:'If you change only a film’s picture, what happens to its computed group?',options:[
+    {text:'Nothing: its genre features have not changed',correct:true,feedback:'Exactly. Genres drive the calculations; pictures are for browsing.'},
+    {text:'It moves to a different group',feedback:'The engine never reads image pixels. It only compares genre values.'},
+    {text:'It gets a higher recommendation score',feedback:'Image appearance does not affect a score in this implementation.'}]
+  },
+  {id:'clustering',title:'Group films before anyone rates them',minutes:2,word:'Groups',visual:'clustering',
+   idea:'Clustering finds groups of similar items without being given the “correct” group labels. K-means moves films around average centres. Average linkage repeatedly joins the closest groups, using the average distance between their members.',
+   say:'Clustering groups similar films. It does not know which films one person likes. The groups are used by the Group browsing filter.',
+   question:'Which pair would you expect to be close in genre space?',options:[
+    {text:'The Matrix and Inception',correct:true,feedback:'Both share Action & Adventure and Sci-Fi & Fantasy. Their genre vectors are close.'},
+    {text:'The Matrix and The Little Prince',feedback:'In this catalogue they share no genre labels. Think about the features, not whether both are good films.'},
+    {text:'The Matrix and The Conjuring',feedback:'The source genres of these two films do not overlap. The app does not infer extra genres from a plot.'}]
+  },
+  {id:'selection',title:'Choose a grouping with evidence',minutes:2,word:'Separation',visual:'silhouette',
+   idea:'k means the number of groups. Compare both methods with k = 2, 3, 4 and 5. Silhouette asks: is a film close to its own group and farther from the next group? The highest score here is average linkage with five groups: 0.4743.',
+   say:'I selected five average-linkage groups because they had the highest silhouette among the eight tested configurations.',
+   question:'Does silhouette 0.4743 mean 47.43% of people liked the suggestions?',options:[
+    {text:'No. It measures separation of the genre groups',correct:true,feedback:'Yes. Cluster separation and human recommendation accuracy are different measurements.'},
+    {text:'Yes. It is the recommendation success rate',feedback:'No people’s reactions enter silhouette. It uses only distances between genre vectors.'},
+    {text:'It means exactly 47 films were grouped correctly',feedback:'The catalogue has 15 films, and there are no known “correct” group labels in this experiment.'}]
+  },
+  {id:'similarity',title:'Measure how much two films overlap',minutes:2,word:'Similarity',visual:'features',
+   idea:'Inception has three genre labels. The Matrix has two, and both are shared. Cosine adjusts overlap for vector lengths: about 0.8165. Jaccard uses shared labels divided by all distinct labels: 2/3, about 0.6667.',
+   say:'Similarity compares genre overlap. A larger value means more similar features, not a better movie or a probability of enjoyment.',
+   question:'What does the Matrix–Inception cosine value of about 0.8165 mean?',options:[
+    {text:'Their genre profiles overlap strongly',correct:true,feedback:'Correct. Cosine says something about the representation we chose: their genres.'},
+    {text:'You have an 81.65% chance of enjoying The Matrix',feedback:'This value is not a calibrated probability. It compares two genre vectors.'},
+    {text:'The Matrix should receive 4.08 stars',feedback:'The app does not convert similarity into a predicted 1–5 rating.'}]
+  },
+  {id:'ratings',title:'Turn stars into positive or negative votes',minutes:2,word:'Preference',visual:null,
+   idea:'Subtract 3 from each rating: 5 becomes +2, 3 becomes 0, and 1 becomes −2. Similarity to a liked film adds evidence; similarity to a disliked film subtracts it. Finally, exclude every film the person already rated.',
+   say:'For each unseen film, I combine genre similarities with positive and negative rating weights. These are preference scores, not predicted stars.',
+   question:'If all your ratings are 3, what should the app do?',options:[
+    {text:'Ask for a non-neutral rating instead of inventing a preference',correct:true,feedback:'Exactly. Neutral answers give no positive or negative evidence. Those films still count as already rated.'},
+    {text:'Treat 3 as missing and recommend the same rated films',feedback:'A neutral rating is an answer. It is not the same as leaving a film unrated.'},
+    {text:'Pretend you like every film',feedback:'There is no evidence for that. The app shows a cold-start message.'}]
+  },
+  {id:'demo',title:'Practise the clicks you will show',minutes:1,word:'Show',visual:null,
+   idea:'Show one film, a group filter, then an unseen-film suggestion and its reason. You can use the labelled example profiles to demonstrate. Your teacher can change a rating and see the result change.',
+   say:'I will show the film data, the genre groups, a person’s ratings, and the resulting unseen suggestions.',
+   question:'Why do rated films disappear from the suggestion list?',options:[
+    {text:'The task is to suggest films this person has not rated',correct:true,feedback:'Yes. Even a neutral 3-star film is already rated and is excluded.'},
+    {text:'The website deletes their records',feedback:'The catalogue record remains. Only that person’s candidate list excludes it.'},
+    {text:'They were placed in a bad cluster',feedback:'Cluster membership does not control the recommendation ranking or the seen-film exclusion.'}]
+  },
+  {id:'limits',title:'Know the files and the honest limits',minutes:2,word:'Explain',visual:'architecture',
+   idea:'HTML is the page structure; CSS is its appearance; JavaScript performs the actions and calculations. Ratings stay in that browser. JSON moves complete profiles; CSV gives rows for analysis. The current human collection is still pending.',
+   say:'This is a browser application. I can show that the code works, but generated examples and passing tests do not establish human accuracy.',
+   question:'Which improvement would give evidence about human recommendation quality?',options:[
+    {text:'Collect real ratings and evaluate on answers withheld from the profile',correct:true,feedback:'Yes. Test on unseen observations. Keep the held-out answer and future answers out of training.'},
+    {text:'Generate more example ratings and call them real',feedback:'More generated examples do not create human evidence.'},
+    {text:'Use a prettier poster and keep all the same inputs',feedback:'That improves presentation, not evidence about recommendation quality.'}]
+  },
+  {id:'rehearsal',title:'Answer like the teacher is here',minutes:5,word:'Rehearse',visual:null,
+   idea:'First give a short explanation aloud. Then answer six questions before uncovering the answers. Use your own words. Mark a question “revisit” when you needed the answer; that is useful feedback, not a grade.',
+   say:'My project groups a small film catalogue and recommends unseen films from a person’s genre preferences. I compared methods, checked the code, and kept example data separate from real responses.'}
+];
+
+</script><script>
+/* Local teaching diagrams. Pure HTML strings; no assets, storage or network. */
+(function (root, factory) {
+  'use strict';
+  const visuals = factory();
+  if (typeof module === 'object' && module.exports) module.exports = visuals;
+  else root.LearnVisuals = visuals;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const navy = '#173c6b', red = '#aa1727', ink = '#252525';
+  const muted = '#4d5966', pale = '#eef2f7', line = '#718299';
+  const escape = value => String(value).replace(/[&<>"']/g,
+    character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
+
+  function text(x, y, value, options = {}) {
+    return `<text x="${x}" y="${y}" fill="${options.color || ink}" font-size="${options.size || 22}" font-weight="${options.bold ? 700 : 400}" text-anchor="${options.anchor || 'start'}">${escape(value)}</text>`;
+  }
+  function box(x, y, width, height, fill = pale, stroke = '#bdc8d6') {
+    return `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+  }
+  function down(x, y1, y2, color = line) {
+    return `<path d="M${x} ${y1}V${y2 - 7}m-6 -1l6 7 6-7" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  function figure(height, title, description, body, caption) {
+    return `<figure class="learn-visual" style="margin:20px 0;padding:16px;border:1px solid #ccd0d5;border-radius:4px;background:#fff"><div style="overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 ${height}" role="img" aria-label="${escape(title)}" style="display:block;width:100%;min-width:280px;max-width:520px;height:auto;margin:auto;font-family:Arial,Helvetica,sans-serif"><title>${escape(title)}</title><desc>${escape(description)}</desc>${body}</svg></div><figcaption style="font:16px/1.55 Arial,Helvetica,sans-serif;color:${muted};margin-top:14px;max-width:720px">${caption}</figcaption></figure>`;
+  }
+
+  function pipeline() {
+    const body = box(10, 15, 195, 135) + box(215, 15, 195, 135) +
+      text(107, 48, 'Film facts', { bold: true, anchor: 'middle', color: navy }) +
+      text(107, 84, '15 films', { anchor: 'middle' }) +
+      text(107, 116, 'and genres', { anchor: 'middle' }) +
+      text(312, 48, 'Your ratings', { bold: true, anchor: 'middle', color: navy }) +
+      text(312, 84, 'Likes and', { anchor: 'middle' }) +
+      text(312, 116, 'dislikes', { anchor: 'middle' }) +
+      `<path d="M107 150V179H312V150M210 179V201" fill="none" stroke="${line}" stroke-width="3"/>` +
+      down(210, 195, 220) + box(35, 223, 350, 104, navy, navy) +
+      text(210, 262, 'Recommendation engine', { bold: true, color: '#fff', anchor: 'middle' }) +
+      text(210, 300, 'Compare genre overlap', { color: '#fff', anchor: 'middle' }) +
+      down(210, 329, 369) + box(35, 372, 350, 109, '#fff3f4', red) +
+      text(210, 413, 'Unseen films', { bold: true, color: red, anchor: 'middle', size: 26 }) +
+      text(210, 451, 'Ranked, with reasons', { anchor: 'middle' });
+    return figure(496, 'How a personal recommendation is made',
+      'Film genres and one person’s ratings are separate inputs. The engine compares genre overlap and ranks films the person has not rated.',
+      body, 'Films you already rated are removed from the suggestions. With no rating above or below 3, the app asks you to rate a film first. <strong>Clustering is a separate browsing tool:</strong> its group labels never enter this ranking. Both jobs use the same genre facts.');
+  }
+
+  function featureComparison() {
+    const row = (y, name, first, second, shared) =>
+      box(10, y, 400, 76, shared ? '#eef2f7' : '#fff', '#ccd0d5') +
+      text(25, y + 31, name, { bold: shared }) +
+      text(280, y + 49, first, { bold: true, anchor: 'middle', color: navy, size: 26 }) +
+      text(370, y + 49, second, { bold: true, anchor: 'middle', color: second === '0' ? muted : navy, size: 26 });
+    const body = text(280, 49, 'Inception', { anchor: 'middle', size: 22, bold: true, color: navy }) +
+      text(370, 49, 'Matrix', { anchor: 'middle', bold: true, color: navy }) +
+      row(78, 'Action & Adventure', '1', '1', true) +
+      row(162, 'Sci-Fi & Fantasy', '1', '1', true) +
+      row(246, 'Thrillers', '1', '0', false) +
+      box(10, 345, 400, 120, navy, navy) +
+      text(210, 380, 'Shared genres: 2', { bold: true, anchor: 'middle', color: '#fff', size: 25 }) +
+      text(210, 416, 'Cosine = 2 / √(3 × 2)', { anchor: 'middle', color: '#fff' }) +
+      text(210, 449, '= 0.8165', { anchor: 'middle', color: '#fff', bold: true });
+    return figure(480, 'Actual genre features: Inception and The Matrix',
+      'Inception has Action and Adventure, Sci-Fi and Fantasy, and Thrillers. The Matrix has the first two. Binary vectors are 1,1,1 and 1,1,0 in this three-genre excerpt. They share two genres; cosine similarity is 0.8165.',
+      body, '<strong>1 means present; 0 means absent.</strong> The full catalogue has 10 genre features; the seven not shown are zero for both films. The engine divides each vector by its length. Jaccard uses shared ÷ union: 2 ÷ 3 = <strong>0.6667</strong>.');
+  }
+
+  function clusterConcept() {
+    const tiles = [
+      { y: 58, name: 'Action / science fiction', films: ['Inception', 'The Matrix'], color: navy },
+      { y: 219, name: 'Comedies', films: ['Superbad', 'The Other Guys'], color: red },
+      { y: 380, name: 'Horror', films: ['The Conjuring', 'Insidious'], color: '#525969' }
+    ];
+    let body = text(210, 29, 'Similar genre sets go together', { anchor: 'middle', bold: true, color: navy });
+    tiles.forEach(group => {
+      body += box(10, group.y, 400, 145, '#fff', group.color) +
+        text(28, group.y + 35, group.name, { bold: true, color: group.color }) +
+        box(25, group.y + 54, 370, 34, pale, 'none') +
+        text(40, group.y + 79, group.films[0]) +
+        box(25, group.y + 98, 370, 34, pale, 'none') +
+        text(40, group.y + 123, group.films[1]);
+    });
+    return figure(540, 'Clustering concept using six selected films',
+      'A teaching subset of six films is arranged as three genre pairs: Inception with The Matrix, Superbad with The Other Guys, and The Conjuring with Insidious. The complete app instead evaluates all 15 films and selects five groups.',
+      body, '<strong>This is a simplified six-film picture.</strong> The actual 15-film result has <strong>5 groups</strong>, selected by average linkage. K-means repeatedly assigns films to the nearest arithmetic centre; average linkage merges groups with the smallest average distance between their members. Neither method uses your ratings to build the groups. The group labels support the browsing filter; recommendation scores are computed separately.');
+  }
+
+  function silhouetteConcept() {
+    const point = (x, y, color, radius = 8) => `<circle cx="${x}" cy="${y}" r="${radius}" fill="${color}"/>`;
+    const body = box(15, 20, 390, 285, '#fafbfd', '#ccd0d5') +
+      `<ellipse cx="99" cy="195" rx="68" ry="80" fill="#e5edf7" stroke="${navy}" stroke-width="2"/>` +
+      `<ellipse cx="303" cy="110" rx="65" ry="58" fill="#fff0f2" stroke="${red}" stroke-width="2"/>` +
+      `<ellipse cx="310" cy="245" rx="63" ry="43" fill="#eef0f3" stroke="#525969" stroke-width="2"/>` +
+      `<path d="M94 181L127 223M94 181L283 113" stroke="${muted}" stroke-width="3" stroke-dasharray="5 5" fill="none"/>` +
+      point(94, 181, navy, 12) + point(71, 220, navy) + point(127, 223, navy) + point(87, 147, navy) +
+      point(283, 113, red) + point(320, 86, red) + point(324, 127, red) +
+      point(286, 247, '#525969') + point(322, 228, '#525969') + point(334, 257, '#525969') +
+      text(42, 63, 'This film', { bold: true, color: navy }) +
+      `<path d="M91 73V158" fill="none" stroke="${navy}" stroke-width="2"/>` +
+      text(118, 207, 'a', { bold: true, color: navy, size: 26 }) +
+      text(182, 128, 'b', { bold: true, color: red, size: 26 }) +
+      text(25, 350, 'a = mean distance to own group') +
+      text(25, 390, 'b = nearest other group’s mean') +
+      box(15, 423, 390, 82, navy, navy) +
+      text(210, 473, 'silhouette = (b − a) / max(a, b)', { anchor: 'middle', color: '#fff', bold: true }) +
+      text(25, 546, 'Near own group + far from others', { color: navy }) +
+      text(25, 580, 'means a higher score.', { color: navy, bold: true });
+    return figure(596, 'What the silhouette score measures',
+      'A film sits in one of three illustrative groups. Distance a is its mean distance to other members of its own group. Distance b is the smallest mean distance to another group. A small a and large b give a higher silhouette. The drawing is conceptual and not a projection of the actual catalogue.',
+      body, 'The app averages this score across all films. Scores range from −1 to 1: higher means better separation in the genre feature space. A film alone in its group scores 0. The drawing is conceptual; the actual selected score is <strong>0.4743</strong>. It does not measure whether people enjoyed the recommendations.');
+  }
+
+  function formula(score) {
+    const value = typeof score === 'number' && Number.isFinite(score) ? Math.max(-1, Math.min(1, score)) : 0.816496580927726;
+    const body = text(25, 38, 'Worked example', { bold: true, color: navy, size: 26 }) +
+      text(25, 81, 'Your only rating: Inception = 5') +
+      text(25, 123, 'Candidate: The Matrix') +
+      box(15, 153, 390, 132, pale) +
+      text(35, 188, 'Preference weight: 5 − 3 = 2') +
+      text(35, 227, 'Genre similarity: 0.8165') +
+      text(35, 266, 'Score: (2 × 0.8165) ÷ 2') +
+      box(15, 308, 390, 89, navy, navy) +
+      text(210, 364, `Preference match = ${value.toFixed(4)}`, { anchor: 'middle', color: '#fff', bold: true, size: 25 }) +
+      text(25, 443, 'Rating 3: adds no preference') +
+      text(25, 484, 'Rating 1: subtracts overlap') +
+      text(25, 525, 'Rated films: never suggested');
+    const custom = Math.abs(value - 0.816496580927726) > 1e-8;
+    return figure(540, 'How a genre preference score is calculated',
+      'Illustrative arithmetic: give Inception 5, subtract neutral rating 3 to get weight 2, multiply by cosine similarity 0.8165 to The Matrix, and divide by absolute weight 2. The result is a preference match of 0.8165, not a star prediction.',
+      body, custom ? 'The highlighted value was supplied by the learning activity. The worked arithmetic above remains the single-rating Inception example. Scores are in <strong>[−1, 1]</strong>, not predicted stars.' : 'For several rated films, add all weighted similarities, then divide by the sum of absolute weights. Scores are in <strong>[−1, 1]</strong>. This is illustrative arithmetic, not a real participant response or predicted star rating.');
+  }
+
+  function architecture() {
+    const body = box(30, 20, 360, 116) +
+      text(210, 61, 'Local project files', { bold: true, anchor: 'middle', color: navy, size: 25 }) +
+      text(210, 102, 'HTML + CSS + JavaScript', { anchor: 'middle' }) +
+      down(210, 138, 177) + box(30, 181, 360, 112, navy, navy) +
+      text(210, 223, 'Your browser', { bold: true, anchor: 'middle', color: '#fff', size: 26 }) +
+      text(210, 264, 'Runs the calculations', { anchor: 'middle', color: '#fff' }) +
+      down(210, 295, 335) + box(30, 339, 360, 115) +
+      text(210, 380, 'Browser storage', { bold: true, anchor: 'middle', color: navy, size: 25 }) +
+      text(210, 421, 'Profiles, ratings and notes', { anchor: 'middle' }) +
+      down(210, 456, 496) + box(30, 500, 360, 112, '#fff3f4', red) +
+      text(210, 541, 'Export a JSON backup', { bold: true, anchor: 'middle', color: red, size: 25 }) +
+      text(210, 582, 'Keep or import the file', { anchor: 'middle' });
+    return figure(627, 'Where calculations and ratings live',
+      'HTML, CSS and JavaScript files load in the browser. The browser runs the engine and keeps profiles, ratings and notes in local storage. Export a JSON file to back up or transfer those values. Ratings are not sent to a server.',
+      body, '<strong>No ratings server and no account.</strong> Another browser or computer has separate storage. On a shared computer, save a JSON backup before leaving; then remove your profile from that browser. Browser storage can be cleared or blocked.');
+  }
+
+  const lookup = { pipeline, features: featureComparison, clustering: clusterConcept,
+    silhouette: silhouetteConcept, formula, architecture };
+  function visual(id) { return Object.prototype.hasOwnProperty.call(lookup, id) ? lookup[id]() : ''; }
+  return Object.freeze({ pipeline, featureComparison, clusterConcept, silhouetteConcept, formula, architecture, visual });
+});
+
+</script><script>
+/* Short practice prompts grounded in the delivered Movie Picker project.
+   Practice aids, not a complete list of teacher questions or a mastery test. */
+window.LEARN_QUESTIONS = [
+  {
+    id: 'purpose',
+    question: 'What does your application do, and how is it like Netflix?',
+    shortAnswer: 'It lets someone browse 15 films, rate films they know and get suggestions for unrated films. It also groups similar films. It resembles a small film-selection page; it does not stream movies or check current Netflix availability.',
+    why: 'Show browsing, a rating control and For you. Describe the functions that actually exist.',
+    keywords: ['browse', 'rate', 'suggest', 'groups']
+  },
+  {
+    id: 'dataset',
+    question: 'Where did the film data come from?',
+    shortAnswer: 'The source is Shivam Bansal’s historical Netflix dataset on Kaggle, declared CC0. The saved source has 7,787 listings, including 5,377 movies. This project selects 15 real movie records with descriptions and genres. It is not a live catalog.',
+    why: 'The exact saved snapshot matters. Its count differs from newer versions; the source link and file hash are recorded.',
+    keywords: ['kaggle', 'historical', '15', 'cc0']
+  },
+  {
+    id: 'rating-types',
+    question: 'Are the certificates, user ratings and sample ratings the same thing?',
+    shortAnswer: 'No. PG or TV-MA is an age certificate. A person’s 1–5 answer is a preference rating. The 150 sample ratings are generated demonstration data, not real responses. They use generic Example profiles and are excluded from human evaluation.',
+    why: 'A field called rating in the original dataset must not be mistaken for a viewer’s opinion.',
+    keywords: ['certificate', 'preference', 'sample', 'not real']
+  },
+  {
+    id: 'features',
+    question: 'What are the 10 features, and why normalize them?',
+    shortAnswer: 'They are the 10 genres found in this catalog. A genre starts as 1 if present and 0 if absent. Dividing by the vector’s length makes it length one, so having more genre labels does not simply make the vector larger.',
+    why: 'For three present genres, each becomes 1 divided by the square root of 3. Descriptions and images are displayed but are not model features.',
+    keywords: ['genres', '1', '0', 'length']
+  },
+  {
+    id: 'clustering-purpose',
+    question: 'What is clustering, and how is it different from recommendation?',
+    shortAnswer: 'Clustering groups similar films without being given correct group labels. That is unsupervised learning. Recommendation chooses unrated films for one person using that person’s answers. The film groups do not change when a person changes a rating.',
+    why: 'Cluster labels drive only the Group filter. Recommendation scores use genre similarities directly, not cluster labels. Both calculations use genres independently.',
+    keywords: ['groups', 'similar', 'unsupervised', 'person']
+  },
+  {
+    id: 'two-cluster-methods',
+    question: 'How do K-means and average-linkage differ?',
+    shortAnswer: 'K-means assigns films to nearby centers, then recalculates those centers as averages. Average-linkage starts with separate films and repeatedly joins the closest groups, using average distances between their members. Both use the same normalized genre features and Euclidean distance here.',
+    why: 'A center is a numerical average, not necessarily a real film. Average-linkage compares members across groups.',
+    keywords: ['centers', 'average', 'joins', 'distance']
+  },
+  {
+    id: 'cluster-selection',
+    question: 'Why did you select five groups and average-linkage?',
+    shortAnswer: 'The code compares both methods for 2, 3, 4 and 5 groups: eight results. Average-linkage with five groups has the highest mean silhouette, 0.474331. It was selected for separation in these features, not because it was proven best for viewers.',
+    why: 'Times are measured locally and vary by computer. Speed does not decide the selection.',
+    keywords: ['five', 'average-linkage', 'silhouette', '0.474331']
+  },
+  {
+    id: 'silhouette',
+    question: 'What does silhouette tell you? Is it accuracy?',
+    shortAnswer: 'It compares a film’s average distance inside its own group with its nearest other group. The formula is (b−a)/max(a,b), with values from −1 to 1. Higher means better separation. It does not measure whether people enjoy the recommendations.',
+    why: 'Values near zero suggest overlapping groups; negative values suggest a film fits another group better. This implementation gives singletons zero.',
+    keywords: ['distance', 'separation', 'not accuracy', 'groups']
+  },
+  {
+    id: 'similarity-example',
+    question: 'Explain cosine and Jaccard using Inception and The Matrix.',
+    shortAnswer: 'They share two genres. Inception has three genres and The Matrix has two. Cosine is 2/(√3×√2), about 0.8165. Jaccard is shared genres divided by their union: 2/3, about 0.6667. These are similarities, not enjoyment probabilities.',
+    why: 'The two methods define overlap differently. Neither number is a predicted star rating.',
+    keywords: ['two', 'cosine', 'jaccard', 'overlap']
+  },
+  {
+    id: 'preference-formula',
+    question: 'How do ratings turn into a recommendation score?',
+    shortAnswer: 'For each rated film, multiply its similarity to the candidate by rating minus 3. Add those contributions, then divide by the sum of absolute weights. Likes add evidence and dislikes subtract it. The score is a genre preference match between −1 and 1.',
+    why: 'A 5 gives weight +2, a 1 gives −2 and a 3 gives zero. The hypothetical Inception 5 example gives The Matrix 0.8165.',
+    keywords: ['similarity', 'minus 3', 'likes', 'dislikes']
+  },
+  {
+    id: 'empty-and-seen',
+    question: 'What happens with neutral answers or when every film is rated?',
+    shortAnswer: 'No ratings or only 3s give no positive or negative preference, so the app asks for more input. Every rated film is excluded, even a neutral one. If all 15 are rated, there are no unrated films left to recommend.',
+    why: 'This is a small catalog limitation, not a reason to invent more people or answers.',
+    keywords: ['neutral', 'excluded', 'all 15', 'none']
+  },
+  {
+    id: 'content-collaborative',
+    question: 'Is this content-based or collaborative filtering?',
+    shortAnswer: 'It is content-based: it compares film genres with one person’s preferences. Collaborative filtering would use patterns in other people’s ratings, such as similar viewers. The app does not claim that its cosine method is collaborative filtering.',
+    why: 'The evaluator also has a popularity baseline. Counting likes is not the same as personalized collaborative filtering.',
+    keywords: ['content', 'genres', 'other people', 'ratings']
+  },
+  {
+    id: 'weak-suggestions',
+    question: 'Why might the app suggest a film someone dislikes?',
+    shortAnswer: 'Shared genres do not guarantee shared taste. The model ignores acting, tone and plot detail, and the 15-film selection is small and biased toward the chosen titles. Few or conflicting ratings also give weak evidence. Real feedback is needed to judge usefulness.',
+    why: 'More representative films and richer features are possible improvements, but their benefit would need testing.',
+    keywords: ['genres', 'taste', 'small', 'feedback']
+  },
+  {
+    id: 'browser-storage',
+    question: 'How does the website run, and where are answers saved?',
+    shortAnswer: 'HTML structures the page, CSS styles it and JavaScript handles interactions and calculations. It can open offline. Answers stay in that browser’s localStorage; there is no collection server. Export files before leaving a shared computer because its browser storage may be cleared.',
+    why: 'Opening the page on another computer does not automatically transfer profiles.',
+    keywords: ['html', 'javascript', 'localstorage', 'export']
+  },
+  {
+    id: 'code-location',
+    question: 'Where would you show the important code?',
+    shortAnswer: 'site/catalog.js contains the 15 film records. site/engine.js contains feature building, clustering, similarities and recommendation scoring. site/app.js connects the controls, profiles, storage and imports. analysis/evaluate.py evaluates eligible participant exports separately.',
+    why: 'Point to features, cluster and recommend in engine.js, rather than trying to explain every line.',
+    keywords: ['catalog.js', 'engine.js', 'app.js', 'evaluate.py']
+  },
+  {
+    id: 'files-and-kind',
+    question: 'Why use JSON and CSV, and what does a profile’s kind mean?',
+    shortAnswer: 'JSON preserves profiles, ratings and times for manual import. CSV is a readable ratings table for inspection. A sample kind marks examples; entered marks ordinary input, but does not prove who answered. Keep names private and obtain genuine answers rather than guessing them.',
+    why: 'A friend must send the exported file or complete the form locally. The evaluator excludes sample profiles.',
+    keywords: ['json', 'csv', 'sample', 'private']
+  },
+  {
+    id: 'tests',
+    question: 'What do the completed tests prove?',
+    shortAnswer: 'There are 12 engine tests, 10 evaluator tests and 9 sample checks. They check software behavior such as calculations, exclusions and keeping sample data out of human results. Passing tests does not establish that real people like the recommendations.',
+    why: 'Separate software correctness, clustering separation and human recommendation quality. They need different evidence.',
+    keywords: ['12', '10', '9', 'software']
+  },
+  {
+    id: 'evaluation-split',
+    question: 'How would you evaluate recommendations without leaking answers?',
+    shortAnswer: 'For each eligible person, hold out the latest eligible liked film, rated 4 or 5. Require three strictly earlier ratings and use only earlier answers for training. Compare cosine, Jaccard and a popularity baseline that also uses only data before that holdout time.',
+    why: 'The heldout answer and future answers must not influence the suggestions or baseline. Saved-entry times are not necessarily viewing times.',
+    keywords: ['hold out', 'earlier', 'baseline', 'future']
+  },
+  {
+    id: 'ranking-metrics',
+    question: 'What are HitRate@3 and Precision@3 in this evaluation?',
+    shortAnswer: 'A hit means the withheld liked film appears in the top three. HitRate@3 is the share of eligible people with a hit. Precision@3 is hits divided by three. With one relevant withheld film per person, its maximum here is one third.',
+    why: 'Also report how many candidates remain. With only one candidate, finding the withheld film is much easier.',
+    keywords: ['top three', 'hit', 'one third', 'candidates']
+  },
+  {
+    id: 'remaining-work',
+    question: 'What is complete, and what still needs to happen?',
+    shortAnswer: 'The application, real film catalog, report and labeled sample demonstration are prepared. Genuine friend responses remain pending, so human accuracy is unavailable. Collect friends’ own ratings of 10 seen films, inspect and evaluate the exports, update the report and make the three Moodle submissions.',
+    why: 'The submissions are topic declaration, collected dataset, then code and PDF. Short practice helps preparation; it does not guarantee mastery or a grade.',
+    keywords: ['genuine', 'pending', 'evaluate', 'submissions']
+  }
+];
+
+</script><script>
+'use strict';
+(() => {
+  const $=id=>document.getElementById(id),steps=window.LEARN_STEPS,questions=window.LEARN_QUESTIONS;
+  const engine=window.MovieEngine,movies=window.MOVIES,TOTAL=20*60*1000,KEY='omar.movie-picker.learn.v1';
+  const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const blank=()=>({version:1,started:false,stage:0,remainingMs:TOTAL,running:false,startedAt:0,finished:false,finishReason:null,untimed:false,units:{},drill:{pitch:false,ids:[],results:{}}});
+  let state=blank();
+  try{
+    const raw=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(raw&&raw.version===1&&Number.isInteger(raw.stage)&&raw.stage>=0&&raw.stage<steps.length&&Number.isFinite(raw.remainingMs)&&raw.remainingMs>=0&&raw.remainingMs<=TOTAL){
+      state={...blank(),started:raw.started===true,stage:raw.stage,remainingMs:raw.remainingMs,running:raw.running===true&&raw.untimed!==true&&raw.finished!==true,startedAt:Number.isFinite(raw.startedAt)?Math.min(raw.startedAt,Date.now()):Date.now(),finished:raw.finished===true,finishReason:raw.finishReason==='timeout'?'timeout':'complete',untimed:raw.untimed===true};
+      for(const s of steps){const u=raw.units?.[s.id];if(u&&typeof u==='object')state.units[s.id]={quiz:u.quiz===true,spoken:u.spoken===true,activity:u.activity===true,helped:u.helped===true,done:u.done===true,answer:Number.isInteger(u.answer)&&u.answer>=0&&u.answer<3?u.answer:null,picks:Array.isArray(u.picks)?u.picks.filter(x=>typeof x==='string'&&x.length<50).slice(0,20):[]};}
+      if(raw.drill&&typeof raw.drill==='object'){
+        state.drill.pitch=raw.drill.pitch===true;
+        state.drill.ids=Array.isArray(raw.drill.ids)?[...new Set(raw.drill.ids)].filter(id=>questions.some(q=>q.id===id)).slice(0,6):[];
+        for(const q of questions)if(['got','revisit'].includes(raw.drill.results?.[q.id]))state.drill.results[q.id]=raw.drill.results[q.id];
+      }
+    }
+  }catch{$('save-warning').hidden=false;}
+  const unit=()=>state.units[steps[state.stage].id]||=( {quiz:false,spoken:false,activity:false,helped:false,done:false,answer:null,picks:[]} );
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$('save-warning').hidden=true;}catch{$('save-warning').hidden=false;}}
+  function remaining(){return Math.max(0,state.remainingMs-(state.running?Math.max(0,Date.now()-state.startedAt):0));}
+  function stopTimer(){state.remainingMs=remaining();state.running=false;state.startedAt=0;}
+  const format=ms=>{const sec=Math.ceil(ms/1000);return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;};
+  function tick(){const r=remaining();$('timer').textContent=state.untimed?'Untimed':format(r);$('time-fill').style.width=`${r/TOTAL*100}%`;$('pause').hidden=!state.started||state.finished||r===0||state.untimed;$('pause').textContent=state.running?'Pause':'Resume';if(state.running&&r<=0)finishCourse(true);}
+  function feedback(id,text,good){const el=$(id);el.textContent=text;el.className=`feedback ${good?'good':'try'}`;}
+  function markActivity(){unit().activity=true;save();updateGate();}
+  function rememberPick(value){const u=unit();if(!u.picks.includes(value))u.picks.push(value);save();}
+  function updateGate(){
+    const u=unit(),last=state.stage===steps.length-1;
+    const ready=last?(state.drill.pitch&&state.drill.ids.length===6&&state.drill.ids.every(id=>state.drill.results[id])):(u.spoken&&(u.quiz||u.helped)&&(u.activity||u.helped));
+    $('next').disabled=!ready;
+    $('next').textContent=last?'Finish the practice':'Next small step';
+    $('next-hint').textContent=ready?'Move on when you can explain the idea simply.':last?'Say the opening and try the six questions. You can compare answers after speaking.':'Try the small task, answer the question, then say one sentence aloud. If stuck, use “Show me” to keep moving.';
+  }
+  function drawLadder(){
+    $('ladder').innerHTML=steps.map((s,i)=>`<li><button data-rung="${i}" class="${i===state.stage?'current ':''}${state.units[s.id]?.done?'done':''}" ${i===state.stage?'aria-current="step"':''}><span class="rung">${state.units[s.id]?.done?'✓':i+1}</span><span class="label">${escape(s.word)}<small>${s.minutes} min</small></span></button></li>`).join('');
+    document.querySelectorAll('[data-rung]').forEach(button=>button.addEventListener('click',()=>go(Number(button.dataset.rung))));
+    $('progress-label').textContent=`${steps.filter(s=>state.units[s.id]?.done).length} of 10 steps practised. You can revisit any step.`;
+  }
+  function activityHTML(s){
+    switch(s.id){
+      case 'data':return `<div class="activity"><h2>Put each thing in the right box</h2><div class="classify">${[['TV-MA','certificate'],['4 out of 5','preference'],['150 example ratings','example']].map(([label,key])=>`<label><b>${label}</b><select data-sort="${key}" aria-label="Classify ${label}"><option value="">Choose a box</option><option value="certificate">Film age certificate</option><option value="preference">A preference rating</option><option value="example">Generated demonstration</option></select></label>`).join('')}</div><button id="sort-check">Check the boxes</button><p id="activity-feedback" class="feedback" role="status"></p><details><summary>Keep the source numbers on your pocket sheet</summary><p>Saved source: 7,787 listings, including 5,377 movies. This project selected 15 movies. You do not need to memorise those source totals.</p></details></div>`;
+      case 'features':return `<div class="activity"><h2>Which labels belong to Inception?</h2><p>Click its three source genres. Then check.</p><div class="chip-row">${['Action & Adventure','Sci-Fi & Fantasy','Thrillers','Dramas','Horror Movies'].map(x=>`<button class="chip" data-feature="${escape(x)}" aria-pressed="false">${escape(x)}</button>`).join('')}</div><button id="feature-check">Check my labels</button><p id="activity-feedback" class="feedback" role="status"></p><details><summary>Why divide by vector length?</summary><p>Three present labels start as [1,1,1]. Dividing each by √3 makes the vector length 1. This keeps “more genre labels” from simply meaning “a longer vector”. The real catalogue has ten dimensions.</p></details></div>`;
+      case 'clustering':return `<div class="activity"><h2>Compare the two methods</h2><div class="chip-row"><button data-algo="centres" class="chip" aria-pressed="false">K-means: centres</button><button data-algo="merges" class="chip" aria-pressed="false">Average linkage: merges</button></div><p id="algo-explanation">Tap each method once. They are two ways to form groups from the same genre features.</p><p id="activity-feedback" class="feedback" role="status"></p></div>`;
+      case 'selection':return `<div class="activity"><h2>Tap the highest separation score</h2><p class="small">The same 15 films and genre features in every comparison. Display scale: 0 to 0.50.</p><div id="comparison-bars" class="bars"></div><p id="activity-feedback" class="feedback" role="status"></p><details><summary>What is silhouette actually calculating?</summary><p>Compare a film’s average distance inside its own group (a) with its smallest average distance to another group (b): <code>(b − a) / max(a,b)</code>. Range: −1 to 1. Near 1 means clearly separated; near 0 means a boundary; negative suggests another group is closer.</p><p>Singletons score 0 here. The selected 0.4743 describes this small genre representation, not a human success rate. Both methods run quickly on 15 films.</p></details></div>`;
+      case 'similarity':return `<div class="activity"><h2>Two ways to measure this pair</h2><div class="chip-row"><button class="chip" data-sim="cosine" aria-pressed="true">Cosine</button><button class="chip" data-sim="jaccard" aria-pressed="false">Jaccard</button></div><div class="formula-box"><output id="similarity-value"></output><p id="similarity-explanation"></p></div><p id="activity-feedback" class="feedback" role="status">Tap both methods. Neither value is a predicted rating.</p></div>`;
+      case 'ratings':return `<div class="activity"><h2>Change your only rating: Inception</h2><p>This is a teaching calculation, separate from your saved film profiles. Watch The Matrix, one unseen candidate.</p><div class="chip-row">${[1,3,5].map(r=>`<button class="chip" data-rating="${r}" aria-pressed="${r===5}">${r} / 5 · ${r===1?'dislike':r===3?'neutral':'love'}</button>`).join('')}</div><div class="formula-box"><p id="rating-weight"></p><output id="rating-score"></output><p id="rating-explanation"></p></div><p id="activity-feedback" class="feedback" role="status">Try all three: love, neutral, dislike.</p><details><summary>The full formula and a harder follow-up</summary><p><code>score = sum((rating−3) × similarity) / sum(|rating−3|)</code>.</p><p>With Inception rated 5 and Insidious rated 1, The Matrix scores 0.4082. Its overlap with the liked film adds evidence; the total absolute weight is now 4. With only one non-neutral rating, 4 and 5 give the same match score because the weight cancels. Scores are not probabilities or star predictions.</p></details></div>`;
+      case 'demo':return `<div class="activity"><h2>Your tiny live demonstration</h2><ol><li>Show a film and use the Group filter.</li><li>Collect ratings: expand Example ratings, then Try sample data.</li><li>For you: show one unseen suggestion and read its reason. Keep the sample label.</li></ol><a class="button" href="https://tsarumar.github.io/movie/#collection" target="_blank" rel="noopener">Open the project in another tab</a><p class="small">Come back here afterwards. Your practice timer keeps running. These steps do not require deleting any existing ratings.</p><div class="checklist">${[['film','I showed a film and a group.'],['recommendation','I showed an unseen suggestion and its reason.']].map(([id,label])=>`<label><input type="checkbox" data-demo="${id}">${label}</label>`).join('')}</div><p id="activity-feedback" class="feedback" role="status"></p></div>`;
+      case 'limits':return `<div class="activity"><h2>Point to where the work happens</h2><div class="code-tabs"><button data-file="catalog">catalog.js</button><button data-file="engine">engine.js</button><button data-file="app">app.js</button></div><p id="file-explanation" style="margin-top:14px">Tap each file. You do not need to recite its source code to explain its job.</p><p id="activity-feedback" class="feedback" role="status"></p><details><summary>What evidence would a real evaluation use?</summary><p>Hold out a genuine person’s latest eligible liked film. Build the preference profile from at least three strictly earlier ratings, then see whether the held-out film appears in the top three. Compare cosine, Jaccard and a popularity baseline using only earlier answers.</p><p>HitRate@3 counts a hit. With only one relevant held-out item, Precision@3 is hit/3, so its maximum is 1/3. The included evaluation is pending: no human accuracy has been established.</p></details></div>`;
+      default:return '';
+    }
+  }
+  function bindActivity(s){
+    if(s.id==='purpose'){unit().activity=true;return;}
+    if(s.id==='data')$('sort-check').addEventListener('click',()=>{const fields=[...document.querySelectorAll('[data-sort]')];const ok=fields.every(el=>el.value===el.dataset.sort);feedback('activity-feedback',ok?'Yes: certificate, preference, example. Three different meanings.':'Check again: TV-MA is a certificate; 4/5 is a preference; 150 examples are generated data.',ok);if(ok)markActivity();});
+    if(s.id==='features'){
+      document.querySelectorAll('[data-feature]').forEach(button=>button.addEventListener('click',()=>button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'))));
+      $('feature-check').addEventListener('click',()=>{const picked=[...document.querySelectorAll('[data-feature][aria-pressed="true"]')].map(el=>el.dataset.feature);const correct=movies.find(m=>m.title==='Inception').genres;const ok=picked.length===correct.length&&correct.every(x=>picked.includes(x));feedback('activity-feedback',ok?'Yes. Present labels become 1; absent labels become 0.':'Use exactly these source labels: Action & Adventure, Sci-Fi & Fantasy, Thrillers.',ok);if(ok)markActivity();});
+    }
+    if(s.id==='clustering')document.querySelectorAll('[data-algo]').forEach(button=>button.addEventListener('click',()=>{
+      document.querySelectorAll('[data-algo]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      $('algo-explanation').textContent=button.dataset.algo==='centres'?'K-means starts with k centres, assigns each film to its closest centre, then recalculates those average centres. Repeat until assignments settle.':'Average linkage starts with each film alone, joins the two closest groups using average member-to-member distance, and repeats until k groups remain.';
+      rememberPick(button.dataset.algo);if(unit().picks.includes('centres')&&unit().picks.includes('merges')){feedback('activity-feedback','Same genre features; two different grouping procedures.',true);markActivity();}
+    }));
+    if(s.id==='selection'){
+      const result=engine.cluster(movies);
+      $('comparison-bars').innerHTML=result.comparisons.map((c,i)=>`<button class="bar-choice" data-config="${i}" aria-pressed="false"><span>${escape(c.algorithm)} · k=${c.k}</span><span class="bar-track" aria-hidden="true"><span class="bar-value" style="display:block;width:${Math.max(0,c.silhouette)/.5*100}%"></span></span><b>${c.silhouette.toFixed(4)}</b></button>`).join('');
+      document.querySelectorAll('[data-config]').forEach(button=>button.addEventListener('click',()=>{const c=result.comparisons[Number(button.dataset.config)],ok=c.algorithm===result.algorithm&&c.k===result.k;document.querySelectorAll('[data-config]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));feedback('activity-feedback',ok?'Correct: average linkage, five groups, 0.4743. This is the highest silhouette here.':'That is one comparison. Find the largest silhouette number among all eight.',ok);if(ok)markActivity();}));
+    }
+    if(s.id==='similarity'){
+      const vectors=engine.features(movies).vectors,a=movies.findIndex(m=>m.title==='Inception'),b=movies.findIndex(m=>m.title==='The Matrix');
+      const update=method=>{document.querySelectorAll('[data-sim]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.sim===method)));const value=method==='cosine'?engine.cosine(vectors[a],vectors[b]):engine.jaccard(vectors[a],vectors[b]);$('similarity-value').textContent=value.toFixed(4);$('similarity-explanation').textContent=method==='cosine'?'Cosine: 2 shared labels / (√3 × √2). Adjust overlap for both vector lengths.':'Jaccard: 2 shared labels / 3 distinct labels. Count intersection divided by union.';rememberPick(method);if(unit().picks.includes('cosine')&&unit().picks.includes('jaccard'))markActivity();};
+      document.querySelectorAll('[data-sim]').forEach(b=>b.addEventListener('click',()=>update(b.dataset.sim)));update('cosine');
+    }
+    if(s.id==='ratings'){
+      const inception=movies.find(m=>m.title==='Inception'),matrix=movies.find(m=>m.title==='The Matrix');
+      const update=rating=>{const recommendation=engine.recommend(movies,{[inception.id]:rating}).find(row=>row.id===matrix.id);document.querySelectorAll('[data-rating]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.rating)===rating)));$('rating-weight').textContent=`Rating ${rating} − 3 = ${rating-3>0?'+':''}${rating-3} preference weight`;$('rating-score').textContent=rating===3?'No preference score':recommendation.score.toFixed(4);$('rating-score').className=rating>3?'positive':rating<3?'negative':'';$('rating-explanation').textContent=rating===3?'No positive or negative evidence. The app asks for a non-neutral rating. Inception still counts as already rated.':rating>3?'Genre overlap with the liked film raises The Matrix’s score. It is still an unseen candidate.':'Genre overlap with the disliked film lowers The Matrix’s score. Films with less disliked overlap can rank higher.';rememberPick(String(rating));if(['1','3','5'].every(x=>unit().picks.includes(x))){markActivity();feedback('activity-feedback','You saw positive evidence, no preference, and negative evidence.',true);}};
+      document.querySelectorAll('[data-rating]').forEach(b=>b.addEventListener('click',()=>update(Number(b.dataset.rating))));update(5);
+    }
+    if(s.id==='demo')document.querySelectorAll('[data-demo]').forEach(el=>el.addEventListener('change',()=>{const all=[...document.querySelectorAll('[data-demo]')].every(x=>x.checked);feedback('activity-feedback',all?'Good. The clicks support the explanation you will give.':'Show both parts, then return here.',all);if(all)markActivity();}));
+    if(s.id==='limits')document.querySelectorAll('[data-file]').forEach(button=>button.addEventListener('click',()=>{const explanations={catalog:'catalog.js contains the 15 film records: titles, descriptions, genres and other display facts.',engine:'engine.js turns genres into features, compares clustering methods, and calculates unseen-film preference scores.',app:'app.js connects the controls to the engine, saves profiles in local browser storage, and handles imports and exports.'};$('file-explanation').textContent=explanations[button.dataset.file];rememberPick(button.dataset.file);if(['catalog','engine','app'].every(x=>unit().picks.includes(x))){feedback('activity-feedback','Data, calculations, and interface: three different jobs.',true);markActivity();}}));
+  }
+  function drawQuiz(s){
+    const u=unit(),offset=state.stage%3,order=s.options.map((_,i)=>(i+offset)%3);
+    $('choices').innerHTML=order.map(i=>`<button data-choice="${i}" class="${u.answer===i?'chosen ':''}${u.answer===i&&s.options[i].correct?'correct':''}" aria-pressed="${u.answer===i}">${escape(s.options[i].text)}</button>`).join('');
+    $('question').textContent=s.question;
+    feedback('quiz-feedback',u.answer!==null?s.options[u.answer].feedback:'',u.quiz);
+    document.querySelectorAll('[data-choice]').forEach(button=>button.addEventListener('click',()=>{u.answer=Number(button.dataset.choice);u.quiz=s.options[u.answer].correct===true;if(!u.quiz)u.helped=true;save();drawQuiz(s);updateGate();}));
+  }
+  function chooseDrill(){
+    if(state.drill.ids.length===6)return;
+    const tags={purpose:'purpose',data:'rating-types',features:'features',clustering:'two-cluster-methods',selection:'silhouette',similarity:'similarity-example',ratings:'preference-formula',demo:'empty-and-seen',limits:'remaining-work'};
+    const priority=steps.filter(s=>state.units[s.id]?.helped).map(s=>questions.find(q=>q.id===tags[s.id])).filter(Boolean);
+    for(const id of ['purpose','two-cluster-methods','silhouette','preference-formula','similarity-example','remaining-work']){const q=questions.find(q=>q.id===id);if(q)priority.push(q);}
+    state.drill.ids=[...new Set([...priority,...questions].map(q=>q.id))].slice(0,6);save();
+  }
+  function drawRehearsal(){
+    chooseDrill();
+    const pending=state.drill.ids.find(id=>!state.drill.results[id]);
+    const answered=state.drill.ids.filter(id=>state.drill.results[id]).length;
+    $('lesson-body').innerHTML=`<p class="idea">${escape(steps[9].idea)}</p><section class="activity"><h2>First: a 45-second opening</h2><p>Look at these four cues. Explain the project aloud without opening a script.</p><div class="rehearsal-cues"><span>What it does</span><span>Film data</span><span>Groups + suggestions</span><span>Evidence + one limit</span></div><button id="pitch-done">${state.drill.pitch?'Opening practised':'I said my short opening'}</button><details><summary>A short example, after you try</summary><p>${escape(steps[9].say)}</p></details></section><section class="drill-card"><p class="drill-count">${answered} of 6 questions attempted · Aim for roughly 20 seconds each</p>${pending?`<h2>${escape(questions.find(q=>q.id===pending).question)}</h2><p>Say your answer before opening the comparison.</p><button id="reveal-drill">I answered aloud. Compare.</button><div id="drill-answer" hidden><p class="model">${escape(questions.find(q=>q.id===pending).shortAnswer)}</p><p class="small">Useful ideas: ${questions.find(q=>q.id===pending).keywords.map(escape).join(' · ')}</p><div class="actions"><button id="drill-got" class="primary">I covered the key idea</button><button id="drill-revisit">I needed the answer</button></div></div>`:`<h2>Six questions tried.</h2><p>Keep the questions you needed help with on your revisit list. You do not need to memorise exact sentences.</p>`}</section>`;
+    $('pitch-done').addEventListener('click',()=>{state.drill.pitch=true;save();drawRehearsal();updateGate();});
+    if(pending){$('reveal-drill').addEventListener('click',()=>{$('drill-answer').hidden=false;$('reveal-drill').hidden=true;});const grade=value=>{state.drill.results[pending]=value;if(value==='revisit')unit().helped=true;save();drawRehearsal();updateGate();};$('drill-got').addEventListener('click',()=>grade('got'));$('drill-revisit').addEventListener('click',()=>grade('revisit'));}
+    updateGate();
+  }
+  function renderLesson(){
+    const s=steps[state.stage],u=unit(),last=state.stage===9;
+    $('welcome').hidden=true;$('course').hidden=false;$('finish').hidden=true;
+    $('step-meta').textContent=`Step ${state.stage+1} of 10 · ${s.minutes} minute${s.minutes===1?'':'s'} suggested`;
+    $('step-title').textContent=s.title;$('anchor').textContent=s.word;
+    $('checkpoint').hidden=last;$('speak').hidden=last;$('back').disabled=state.stage===0;
+    $('model-sentence').hidden=!u.spoken;$('model-sentence').textContent=s.say;
+    const visual=s.visual?window.LearnVisuals.visual(s.visual):'';
+    if(last)drawRehearsal();else{
+      $('lesson-body').innerHTML=visual?`<div class="two-column"><div class="visual-pane">${visual}</div><div><p class="idea">${escape(s.idea)}</p>${activityHTML(s)}</div></div>`:`<p class="idea">${escape(s.idea)}</p>${activityHTML(s)}`;
+      bindActivity(s);drawQuiz(s);
+    }
+    drawLadder();updateGate();tick();
+  }
+  function go(stage){if(state.finished){stopTimer();state.untimed=true;}state.stage=Math.max(0,Math.min(9,stage));state.finished=false;if(window.speechSynthesis)window.speechSynthesis.cancel();save();renderLesson();$('lesson').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
+  function finishCourse(timedOut){
+    stopTimer();state.finished=true;state.finishReason=timedOut?'timeout':'complete';save();$('welcome').hidden=true;$('course').hidden=true;$('finish').hidden=false;
+    const completed=steps.filter(s=>state.units[s.id]?.done).length,revisit=steps.filter(s=>!state.units[s.id]?.done||state.units[s.id]?.helped);
+    $('finish-eyebrow').textContent=timedOut?'Twenty-minute stopping point':'Practice round complete';
+    $('finish-summary').textContent=`You practised ${completed} of 10 steps and attempted ${state.drill.ids.filter(id=>state.drill.results[id]).length} teacher questions. This is your practice record, not a mastery score.`;
+    $('weak-list').innerHTML=revisit.length?`<p>These are the steps to revisit if you want more practice. Stop here for now if you are keeping the 20-minute limit.</p>${revisit.map(s=>`<button data-revisit="${steps.indexOf(s)}">${escape(s.word)}</button>`).join('')}`:'<p>Try your two-minute demonstration once without reading a script. Keep the pocket sheet for figures and terminology.</p>';
+    const missed=questions.filter(q=>state.drill.results[q.id]==='revisit');
+    if(missed.length)$('weak-list').insertAdjacentHTML('beforeend',`<p class="small">Questions to practise again: ${missed.map(q=>escape(q.question)).join(' · ')}</p>`);
+    document.querySelectorAll('[data-revisit]').forEach(button=>button.addEventListener('click',()=>go(Number(button.dataset.revisit))));
+    tick();window.scrollTo({top:0,behavior:'instant'});
+  }
+  $('start').addEventListener('click',()=>{state.started=true;state.running=true;state.startedAt=Date.now();state.finished=false;save();go(state.stage);});
+  $('pause').addEventListener('click',()=>{if(state.running)stopTimer();else if(state.remainingMs>0){state.running=true;state.startedAt=Date.now();}save();tick();});
+  $('compare').addEventListener('click',()=>{unit().spoken=true;$('model-sentence').hidden=false;save();updateGate();});
+  if('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window){$('listen').hidden=false;$('listen').addEventListener('click',()=>{window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(steps[state.stage].say);utterance.lang='en-GB';utterance.rate=.9;window.speechSynthesis.speak(utterance);});}
+  $('hint').addEventListener('click',()=>{const u=unit();u.helped=true;if(state.stage===9){finishCourse(false);return;}u.spoken=true;$('model-sentence').hidden=false;feedback('quiz-feedback',steps[state.stage].options.find(o=>o.correct).feedback+' Keep this step on your revisit list.',true);save();updateGate();});
+  $('next').addEventListener('click',()=>{if($('next').disabled)return;unit().done=true;save();if(state.stage===9)finishCourse(false);else go(state.stage+1);});
+  $('back').addEventListener('click',()=>go(state.stage-1));
+  $('continue-untimed').addEventListener('click',()=>{stopTimer();state.untimed=true;const index=steps.findIndex(s=>!state.units[s.id]?.done||state.units[s.id]?.helped);go(index<0?9:index);});
+  $('question-bank').innerHTML=questions.map(q=>`<details><summary>${escape(q.question)}</summary><p>${escape(q.shortAnswer)}</p><p class="small">${escape(q.why)}</p></details>`).join('');
+  document.querySelectorAll('.open-pocket').forEach(button=>button.addEventListener('click',()=>{$('pocket-dialog').showModal();}));
+  $('close-pocket').addEventListener('click',()=>$('pocket-dialog').close());
+  $('print-pocket').addEventListener('click',()=>window.print());
+  $('restart').addEventListener('click',()=>{$('reset-dialog').returnValue='cancel';$('reset-dialog').showModal();});
+  $('reset-dialog').addEventListener('cancel',()=>{$('reset-dialog').returnValue='cancel';});
+  $('reset-dialog').addEventListener('close',()=>{if($('reset-dialog').returnValue!=='reset')return;state=blank();save();$('welcome').hidden=false;$('course').hidden=true;$('finish').hidden=true;tick();window.scrollTo({top:0,behavior:'instant'});});
+  if(state.finished)finishCourse(state.finishReason==='timeout');else if(state.started)renderLesson();
+  tick();setInterval(tick,1000);
+})();
+
+</script>
+</body></html>

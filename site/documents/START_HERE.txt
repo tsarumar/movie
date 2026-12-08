@@ -4,6 +4,13 @@ START HERE - 7 December 2026
 This is the project for CEZ course 313, Exploration of internet resources.
 It is a movie application, not the earlier robotics package.
 
+20-MINUTE PRESENTATION PRACTICE
+Open site/practice.html first if you need to understand and present the project.
+It works as one file: diagrams, tiny tasks, spoken recall, six rehearsal questions
+and a pocket sheet. Its suggested steps total 20 minutes; the timer gives you a
+stopping point and a revisit list. It does not record your voice or change your
+film ratings. Optional extra questions are outside the timed route.
+
 OPEN IT
 1. If this arrived as a ZIP, choose Extract All. Keep the whole folder together.
 2. Open site/index.html in Edge, Chrome or Firefox. If it shows code, right-click

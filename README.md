@@ -4,6 +4,8 @@ Student project by Omar Zid for Exploration of internet resources (CEZ course 31
 
 Open `site/index.html` in a browser. No installation, account, API key or server is needed. The hosted version is intended for sharing the form; ratings stay in each browser and are combined through exported files or pasted backups.
 
+For presentation preparation, open `site/practice.html`: a self-contained 20-minute learning ladder with diagrams, small exercises, spoken recall, six rehearsal questions and an optional pocket sheet. It works without installing anything and keeps learning progress separate from film ratings. Source files are `learn.html`, `learn.css`, `learn.js`, `learn-content.js`, `learn-visuals.js` and `learn-questions.js`; `python tools/build_practice.py` rebuilds the single-file version.
+
 The application has 15 real movie records, original SVG illustrations, search, genre and cluster filters, 1–5 ratings, cosine and Jaccard recommendations, separate participant profiles, notes, JSON import/export and CSV export.
 
 The saved Netflix metadata snapshot has 7,787 listings, including 5,377 movies. The selected catalogue has 15 records. Source and declared CC0 terms: [Shivam Bansal's Netflix dataset](https://www.kaggle.com/datasets/shivamb/netflix-shows). This is historical metadata, not current streaming availability. `data/source.json` records exact hashes, transformations and provenance.
